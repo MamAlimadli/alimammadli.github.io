@@ -5,8 +5,8 @@ export const profile = {
 
 export const contact = {
   github: { label: '@MamAlimadli', href: 'https://github.com/MamAlimadli' },
-  instagram: null,
-  email: null,
+  instagram: { label: '@am.ammadli', href: 'https://www.instagram.com/am.ammadli/' },
+  email: { label: 'mammadliali457@gmail.com', href: 'mailto:mammadliali457@gmail.com' },
 };
 
 export const repositoryUrl = 'https://github.com/MamAlimadli/alimammadli.github.io-';
