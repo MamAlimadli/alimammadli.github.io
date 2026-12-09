@@ -2,8 +2,10 @@ import { campusMap } from './world/map.js';
 import { createCampusScene } from './campus-scene.js';
 import { CampusAudio } from './audio/campus-audio.js';
 import { bindSoundControls } from './audio/campus-sound-controls.js';
+import { bindCampusHelp } from '../ui/campus-help.js';
 
 const gameArea = document.querySelector('#campus-game');
+const helpPanel = bindCampusHelp(campusMap.buildings, gameArea);
 const status = document.querySelector('#game-status');
 const statusPanel = status.closest('.campus-hud');
 let statusTimer;
@@ -49,6 +51,7 @@ for (const panel of menus) {
 
 const ui = {
   gameArea,
+  isHelpOpen: () => helpPanel.open,
   status(message, persistent = false) {
     if (status.textContent !== message) status.textContent = message;
     clearTimeout(statusTimer);
@@ -81,6 +84,7 @@ const ui = {
       });
       walk.disabled = false;
     }
+    helpPanel.showWelcome();
   },
 };
 

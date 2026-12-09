@@ -117,6 +117,7 @@ export function createCampusScene(Phaser, ui, audio) {
     configureControls() {
       const { gameArea } = ui;
       const keyDown = event => {
+        if (ui.isHelpOpen()) return;
         const key = event.key.toLowerCase();
         if (event.target !== gameArea && event.target !== document.body) return;
         if ((key === 'e' || key === 'enter') && this.activeBuilding) {
@@ -141,7 +142,7 @@ export function createCampusScene(Phaser, ui, audio) {
       window.addEventListener('blur', clearKeys);
 
       this.input.on(Phaser.Input.Events.POINTER_DOWN, pointer => {
-        if (pointer.rightButtonDown() || pointer.middleButtonDown()) return;
+        if (ui.isHelpOpen() || pointer.rightButtonDown() || pointer.middleButtonDown()) return;
         gameArea.focus({ preventScroll: true });
         const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
         const building = campusMap.buildings.find(({ door, entrance }) => {
@@ -164,6 +165,7 @@ export function createCampusScene(Phaser, ui, audio) {
     }
 
     walkTo(point, building) {
+      if (ui.isHelpOpen()) return;
       const route = this.findPath(this.player, point);
       if (!route) {
         ui.status('That spot is out of reach. Choose a campus path.');
@@ -203,13 +205,16 @@ export function createCampusScene(Phaser, ui, audio) {
     }
 
     update(time, delta) {
+      const helpOpen = ui.isHelpOpen();
+      if (helpOpen) this.keys.clear();
       let inputX = 0;
       let inputY = 0;
       for (const key of this.keys) {
         inputX += controls[key][0];
         inputY += controls[key][1];
       }
-      this.player.update(delta, Math.sign(inputX), Math.sign(inputY));
+      if (helpOpen) this.player.moving = false;
+      else this.player.update(delta, Math.sign(inputX), Math.sign(inputY));
 
       if (this.target && !this.player.route.length) {
         const interrupted = inputX || inputY;

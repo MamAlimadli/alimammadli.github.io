@@ -54,6 +54,8 @@ For branch-based hosting, use **Settings → Pages** and select **Deploy from a 
 
 ## Play
 
+The campus guide opens on the first visit in a browser tab session. Select **Let's Explore** to take control. Use **Help** to reopen the guide and campus directory. The close button and **Escape** dismiss it. Opening the guide pauses player movement, and any route already in progress resumes when the guide closes.
+
 Click or tap a path to walk. Select a door or its ground marker to go to the entrance. The Portfolio menu has direct page links and **Walk** buttons. The arrow keys and WASD move the player when the play area is active.
 
 At a doorway, use the contextual **Enter** button or press **E** or **Enter**. **Back to campus** restores the position saved in the current browser tab. **Start Exploring** from Home begins at the main entrance. The campus preview and campus navigation links resume the saved position. Approach the security guard near the main gate and press **E** or tap **Talk**. Repeat the action or walk away to close the greeting.

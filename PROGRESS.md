@@ -108,3 +108,9 @@ Desktop Chrome and phone emulation verified seven actors, directional animation 
 - Updated page script tags, module imports, the preview sprite URL, and game URLs for scenery, sprites, and audio. Checked exact capitalization for 152 static references and byte identity for 61 media files.
 - Before-and-after Chrome screenshots of all six pages were pixel-identical at 1440, 820, and 390 px with motion stabilized. Browser checks at the local root and simulated repository subdirectory covered navigation, fonts, photographs, contact links, the three labs and galleries, player controls and camera, entrances and position restoration, seven NPCs and guard dialogue, and environmental audio. The browser reported no broken assets or console errors.
 - Updated the README with assignment context, project structure, controls, local serving, hosting, and credits. The complete AI conversation still needs a separate Markdown export for private submission.
+
+## Campus welcome guide
+
+- Added a first-visit welcome panel with movement, entrance, and security instructions. The directory reads from the campus building configuration. **Help** reopens the guide, and **Let's Explore**, the close button, and **Escape** dismiss it.
+- The guide stores only a shown flag in `sessionStorage`. Player input is suspended while the modal is open. Existing walk routes resume after dismissal, and the guide leaves campus position restoration to the existing session module.
+- Chrome checks covered first visits, reloads, returning from Building C, keyboard focus, backdrop taps, pausing and resuming a route, reduced motion, and portrait and landscape sizes. Regression checks passed for 25 player routes, all four entrances, camera tracking, seven NPCs, guard dialogue, and the existing audio levels. Tests reported no console errors. When tab storage is disabled, the guide can appear again on a later page load.

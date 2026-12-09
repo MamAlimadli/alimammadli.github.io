@@ -20,12 +20,17 @@
       <a class="hud-control home-link" href="./index.html">
         <span aria-hidden="true" class="home-icon">↖</span> Home
       </a>
-      <details class="portfolio-menu">
-        <summary class="hud-control">Portfolio <span aria-hidden="true" class="menu-icon"></span></summary>
-        <div class="menu-panel" id="destinations">
-          <div class="menu-legend"><span>Open page</span><span>Walk there</span></div>
-        </div>
-      </details>
+      <div class="campus-actions">
+        <button id="campus-help" class="hud-control" type="button" aria-haspopup="dialog" aria-controls="campus-guide">
+          <span class="help-icon" aria-hidden="true">?</span> Help
+        </button>
+        <details class="portfolio-menu">
+          <summary class="hud-control">Portfolio <span aria-hidden="true" class="menu-icon"></span></summary>
+          <div class="menu-panel" id="destinations">
+            <div class="menu-legend"><span>Open page</span><span>Walk there</span></div>
+          </div>
+        </details>
+      </div>
     </nav>
     <section id="entrance-panel" class="entrance-panel" aria-label="Building entrance" hidden>
       <div class="entrance-name" aria-live="polite">
@@ -57,6 +62,37 @@
         <p id="sound-message" role="status" hidden></p>
       </div>
     </details>
+    <dialog id="campus-guide" class="campus-guide" aria-labelledby="campus-guide-title" aria-describedby="campus-guide-intro">
+      <form method="dialog">
+        <header class="guide-header">
+          <span class="guide-marker" aria-hidden="true"></span>
+          <button class="guide-close" type="submit" value="close" aria-label="Close instructions">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+          </button>
+          <h1 id="campus-guide-title" tabindex="-1" autofocus>Welcome to ADA Campus</h1>
+          <p id="campus-guide-intro">Explore my university. Discover my story.</p>
+        </header>
+        <ul class="guide-controls">
+          <li>
+            <span class="guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg></span>
+            <div><strong>Move around</strong><p>Click or tap a walkable path. You can also use the arrow keys or WASD.</p></div>
+          </li>
+          <li>
+            <span class="guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21h16M7 21V4h10v17m-4-8h1"/></svg></span>
+            <div><strong>Enter buildings</strong><p>Approach an entrance and press <kbd>E</kbd> or choose <b>Enter</b>.</p></div>
+          </li>
+          <li>
+            <span class="guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm2 6h10"/></svg></span>
+            <div><strong>Talk to security</strong><p>Approach the guard near the gate and press <kbd>E</kbd> or choose <b>Talk</b>.</p></div>
+          </li>
+        </ul>
+        <section class="guide-directory" aria-labelledby="guide-directory-title">
+          <h2 id="guide-directory-title">Campus Directory</h2>
+          <dl id="guide-destinations"></dl>
+        </section>
+        <button class="guide-start" type="submit" value="explore">Let's Explore <span aria-hidden="true">→</span></button>
+      </form>
+    </dialog>
   </main>
 </body>
 </html>
