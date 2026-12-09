@@ -1,13 +1,15 @@
-# Campus Phase 2
+# ADA University Portfolio Progress
 
-## Completed
+## Campus · Phase 2
+
+### Completed
 
 - Recorded the playable Phase 1 baseline and original reference files in local commit `e5e3fdc`.
 - Integrated four transparent HD pixel-art buildings, seven terrain textures, and fourteen environment sprites. Building B retains its cylindrical atrium. Building C uses an ImageGen adaptation of the photograph and separate outdoor seating.
 - Cached ground textures and directional shadows as one Phaser texture. Buildings, trees, furnishings, and the player are drawn by ground-contact depth. Authored collision footprints follow bases and doorway steps.
 - Replaced the embedded game layout with a full-viewport campus, compact navigation, and contextual entrance controls for E, Enter, and touch. Tab-scoped position restores on return. Home's Start action resets to the main entrance.
 
-## Verified locally
+### Verified locally
 
 - Desktop Chrome and touch emulation passed all four entrances, portfolio routes, and return-position checks. Mouse, keyboard, and touch movement passed. Canvas resize passed at desktop, narrow phone, and landscape sizes.
 - All 25 ordered routes between the spawn and entrances were collision-free. Building bases, outdoor seating, water, and world boundaries blocked correctly. Walkable grass and the Library perimeter stayed reachable.
@@ -15,7 +17,7 @@
 - In a 150-frame Chrome route sample, the median frame interval was 16.7 ms on desktop and in phone emulation, consistent with Phase 1. Grouping shadow draws fixed an initial loading slowdown. Campus art transfers about 200 KiB. The local readiness sample measured 192 ms on desktop and 185 ms in phone emulation.
 - Physical phone and other browser checks remain pending.
 
-## Asset limitations and remaining work
+### Asset limitations and remaining work
 
 - The five available source files are preserved. The chat illustration informed the layout. A standalone `campus-map.png` is still missing.
 - Some landscaping remains painted into the traced facades. The Library and other buildings are approximations of the real campus. The [artwork guide](assets/images/campus/README.md) records the crops, anchors, and Building C generation prompt for future refinement.
@@ -28,3 +30,12 @@
 - Local Chrome checks passed for all four walking loops and idle poses, transparent frame edges, mouse and keyboard movement, camera tracking, all four entrances, and restoration of position and facing. The 25 ordered entrance-route checks passed.
 - Verified front and back depth order at an oak and the Library. Keyboard movement stopped at the Building C steps with the existing collision radius.
 - Mobile touch emulation passed tap-to-move, contextual entrance, return restoration, and landscape resizing. The game loaded from a repository subdirectory without console or asset errors. Physical phones and other browser engines remain untested.
+
+## Premium dark portfolio · Phase 4
+
+- Captured the playable campus for the Home preview. Reused the existing transparent portrait as the temporary profile image and the gameplay sprite sheet for a CSS-only character animation.
+- Applied shared charcoal and emerald styling to Home and the four portfolio pages. Added semantic navigation with mobile enhancement and static links for browsing without JavaScript.
+- Centralized replaceable initials, name, introduction, biography, photo, email, social links, and the repository URL. The pixel-art portrait, project details, and interests are still placeholders for the final content.
+- Verified nine desktop, laptop, tablet, and phone viewport sizes in Chrome, plus every portfolio page at 320 px. Keyboard focus, the mobile menu, reduced motion, script-free content and navigation, and automated axe checks passed.
+- Verified the existing game under a repository subdirectory. All four entrances, 25 path checks, character animations, collisions, mobile tap-to-move, camera tracking, and position restoration passed. Home’s Start Exploring resets the session, while the campus preview resumes it.
+- No app console or asset errors were observed in Chrome. Physical phones and other browser engines were outside this verification run.

@@ -1,61 +1,78 @@
 import { profile, repositoryUrl } from './site-config.js';
 
-const pages = [
-  ['Home', './index.html'],
-  ['Campus', './campus.html'],
-  ['About Me', './about.html'],
-  ['Projects', './projects.html'],
-  ['Contact', './contact.html'],
-  ['Personal Interests', './interests.html'],
-];
-
-function link(label, href, className) {
-  const element = document.createElement('a');
-  element.textContent = label;
-  element.href = href;
-  element.className = className;
-  return element;
-}
-
 const header = document.querySelector('[data-site-header]');
-const brand = link('Campus Portfolio', './index.html', 'brand');
-const mark = document.createElement('span');
-mark.className = 'brand-mark';
-mark.setAttribute('aria-hidden', 'true');
-mark.textContent = 'ADA';
-brand.prepend(mark);
+const toggle = header.querySelector('.menu-toggle');
 
-const nav = document.createElement('nav');
-nav.className = 'site-nav';
-nav.setAttribute('aria-label', 'Main navigation');
-for (const [label, href] of pages) {
-  const item = link(label, href, 'nav-link');
-  if (new URL(item.href).pathname === new URL(location.href).pathname ||
-      (label === 'Home' && location.pathname.endsWith('/'))) {
-    item.setAttribute('aria-current', 'page');
-  }
-  nav.append(item);
+function setMenuExpanded(expanded) {
+  toggle.setAttribute('aria-expanded', String(expanded));
 }
-header.append(brand, nav);
 
-const footer = document.querySelector('[data-site-footer]');
-const footerLabel = document.createElement('span');
-footerLabel.textContent = 'ADA University Campus Portfolio';
-footer.append(footerLabel);
-if (repositoryUrl) footer.append(link('GitHub repository', repositoryUrl, 'footer-link'));
+toggle.addEventListener('click', () => {
+  setMenuExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+});
 
-for (const element of document.querySelectorAll('[data-profile-name]')) {
-  element.textContent = profile.name;
+header.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+  setMenuExpanded(false);
+  toggle.focus();
+});
+
+document.addEventListener('pointerdown', event => {
+  if (!header.contains(event.target)) setMenuExpanded(false);
+});
+
+header.dataset.menuReady = '';
+
+const profileFields = {
+  '[data-profile-initials]': profile.initials,
+  '[data-profile-name]': profile.name,
+  '[data-profile-introduction]': profile.introduction,
+  '[data-profile-biography]': profile.biography,
+};
+
+for (const [selector, value] of Object.entries(profileFields)) {
+  const element = document.querySelector(selector);
+  if (element && value) element.textContent = value;
 }
-for (const element of document.querySelectorAll('[data-profile-introduction]')) {
-  element.textContent = profile.introduction;
-}
+
+const repository = document.querySelector('[data-repository-url]');
+if (repositoryUrl) repository.href = repositoryUrl;
+else repository.hidden = true;
 
 const portrait = document.querySelector('[data-profile-photo]');
 if (portrait && profile.photo) {
   const photo = new Image();
-  photo.alt = profile.name;
-  photo.onload = () => portrait.replaceWith(photo);
-  photo.className = portrait.className;
+  photo.alt = `Portrait of ${profile.name}`;
+  photo.onload = () => {
+    portrait.replaceWith(photo);
+    document.querySelector('[data-photo-placeholder]').hidden = true;
+  };
   photo.src = profile.photo;
+}
+
+function link(label, href) {
+  const element = document.createElement('a');
+  element.textContent = label;
+  element.href = href;
+  return element;
+}
+
+const email = document.querySelector('[data-profile-email]');
+if (email && profile.email) {
+  email.replaceChildren(link(profile.email, `mailto:${profile.email}`));
+}
+
+const social = document.querySelector('[data-profile-social]');
+if (social && profile.socialLinks.length) {
+  const list = document.createElement('ul');
+  list.className = 'social-links';
+
+  for (const { label, url } of profile.socialLinks) {
+    if (!label || !/^https?:\/\//i.test(url)) continue;
+    const item = document.createElement('li');
+    item.append(link(label, url));
+    list.append(item);
+  }
+
+  if (list.children.length) social.replaceChildren(list);
 }

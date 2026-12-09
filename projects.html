@@ -3,21 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projects section of the campus portfolio.">
   <title>Projects · Campus Portfolio</title>
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="./assets/css/site.css">
   <script type="module" src="./assets/js/site.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap" data-site-header></header>
-  <main class="wrap section-main" id="main">
-    <article class="section-card">
-      <p class="eyebrow">Building A</p>
+  <header class="site-header wrap" data-site-header>
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true" data-profile-initials>YN</span>
+      <span>Portfolio</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About Me</a>
+      <a href="./projects.html" aria-current="page">Projects</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./interests.html">Personal Interests</a>
+      <a href="./campus.html" class="nav-campus">Campus</a>
+    </nav>
+  </header>
+  <main class="portfolio-main wrap" id="main" tabindex="-1">
+    <header class="section-heading reveal">
+      <p class="site-kicker">Building A</p>
       <h1>Projects</h1>
-      <p class="introduction">Project descriptions and links will go here.</p>
-      <a class="button" href="./campus.html">Back to campus</a>
-    </article>
+    </header>
+    <div class="project-grid reveal">
+      <article class="content-card project-card">
+        <div class="project-preview" aria-hidden="true">
+          <span class="project-window"><span></span><span></span><span></span></span>
+        </div>
+        <div class="project-copy">
+          <h2>Project title</h2>
+          <p>Project descriptions and links will go here.</p>
+        </div>
+      </article>
+    </div>
+    <div class="section-actions">
+      <a class="button button--secondary" href="./campus.html">Back to campus</a>
+    </div>
   </main>
-  <footer class="site-footer wrap" data-site-footer></footer>
+  <footer class="site-footer wrap">
+    <span>ADA University Campus Portfolio</span>
+    <a class="footer-link" href="https://github.com/MamAlimadli/alimammadli.github.io-" data-repository-url>GitHub repository<span class="external-icon" aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>

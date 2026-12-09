@@ -3,43 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore an interactive portfolio inspired by ADA University.">
+  <meta name="description" content="A personal portfolio with an explorable ADA University campus.">
   <title>Home · Campus Portfolio</title>
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="./assets/css/site.css">
   <script type="module" src="./assets/js/site.js"></script>
-  <script type="module" src="./assets/js/home.js"></script>
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap" data-site-header></header>
-  <main class="wrap" id="main">
-    <section class="home-hero" aria-labelledby="home-title">
+  <header class="site-header wrap" data-site-header>
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true" data-profile-initials>YN</span>
+      <span>Portfolio</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="./index.html" aria-current="page">Home</a>
+      <a href="./about.html">About Me</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./interests.html">Personal Interests</a>
+      <a href="./campus.html" class="nav-campus">Campus</a>
+    </nav>
+  </header>
+  <main class="home-main wrap" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
-        <div class="portrait" role="img" aria-label="Profile photograph placeholder" data-profile-photo>
-          <span class="portrait-silhouette" aria-hidden="true"></span>
+        <p class="site-kicker reveal">Interactive portfolio</p>
+        <h1 class="hero-title reveal" id="home-title">Hi, I’m <span data-profile-name>Your Name</span></h1>
+        <p class="hero-intro reveal" data-profile-introduction>A short professional introduction goes here.</p>
+        <div class="hero-actions reveal">
+          <a class="button button--primary start-button" href="./campus.html?start=1">Start Exploring <span class="button-arrow" aria-hidden="true">→</span></a>
+          <a class="button button--secondary" href="./projects.html">View Projects</a>
         </div>
-        <div>
-          <p class="eyebrow">An interactive portfolio</p>
-          <h1 id="home-title" data-profile-name>Your Name</h1>
-          <p class="introduction" data-profile-introduction>A short personal introduction goes here.</p>
-        </div>
-        <a class="button" href="./campus.html?start=1">Start exploring</a>
+        <a class="campus-preview reveal" href="./campus.html">
+          <img src="./assets/images/campus/preview.webp" width="576" height="403" alt="Overhead view of the ADA University campus game">
+          <span class="preview-copy">
+            <strong>ADA University Campus</strong>
+            <span>Explore four buildings, each leading to a different part of the portfolio.</span>
+          </span>
+          <span class="preview-character" aria-hidden="true"></span>
+        </a>
       </div>
-      <figure class="map-preview">
-        <canvas id="campus-preview" width="1440" height="1008" role="img" aria-label="Illustrated map of the ADA University campus"></canvas>
-        <figcaption><span>Campus map</span><span>ADA University</span></figcaption>
+      <figure class="portrait-stage reveal">
+        <img src="./assets/images/character/character-portrait.png" width="596" height="717" alt="Pixel-art profile portrait placeholder" data-profile-photo>
+        <figcaption data-photo-placeholder>Profile portrait placeholder</figcaption>
       </figure>
     </section>
-    <section class="portfolio-directory" aria-labelledby="portfolio-title">
-      <h2 id="portfolio-title">Portfolio</h2>
-      <div class="directory-grid">
-        <a class="directory-card" href="./about.html"><span class="building-code" aria-hidden="true">L</span><span><small>Library</small><strong>About Me</strong></span></a>
-        <a class="directory-card" href="./projects.html"><span class="building-code" aria-hidden="true">A</span><span><small>Building A</small><strong>Projects</strong></span></a>
-        <a class="directory-card" href="./contact.html"><span class="building-code" aria-hidden="true">B</span><span><small>Building B</small><strong>Contact</strong></span></a>
-        <a class="directory-card" href="./interests.html"><span class="building-code" aria-hidden="true">C</span><span><small>Building C</small><strong>Personal Interests</strong></span></a>
-      </div>
-    </section>
   </main>
-  <footer class="site-footer wrap" data-site-footer></footer>
+  <footer class="site-footer wrap">
+    <span>ADA University Campus Portfolio</span>
+    <a class="footer-link" href="https://github.com/MamAlimadli/alimammadli.github.io-" data-repository-url>GitHub repository<span class="external-icon" aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>
