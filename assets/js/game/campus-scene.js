@@ -121,10 +121,14 @@ export function createCampusScene(Phaser, ui) {
         if (pointer.rightButtonDown() || pointer.middleButtonDown()) return;
         gameArea.focus({ preventScroll: true });
         const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
-        const building = campusMap.buildings.find(({ door, entrance }) =>
-          distance(entrance, point) <= 15 ||
-          (Math.abs(door.x - point.x) <= 30 && point.y >= door.y - 24 && point.y <= entrance.y)
-        );
+        const building = campusMap.buildings.find(({ door, entrance }) => {
+          if (distance(entrance, point) <= 15) return true;
+          if (door.bounds) {
+            const { left, top, right, bottom } = door.bounds;
+            return point.x >= left && point.x <= right && point.y >= top && point.y <= bottom;
+          }
+          return Math.abs(door.x - point.x) <= 30 && point.y >= door.y - 24 && point.y <= entrance.y;
+        });
         this.walkTo(building ? building.entrance : point, building);
       });
 

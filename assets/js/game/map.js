@@ -14,7 +14,9 @@ const paving = [
   { x: 1230, y: 605, width: 74, height: 145 },
   { x: 90, y: 458, width: 355, height: 132 },
   { x: 331, y: 535, width: 102, height: 224 },
-  { x: 314, y: 640, width: 526, height: 111 },
+  { x: 314, y: 731, width: 526, height: 54 },
+  { x: 634, y: 449, width: 187, height: 318 },
+  { x: 589, y: 631, width: 218, height: 133 },
   { x: 178, y: 556, width: 75, height: 183 },
   { x: 178, y: 694, width: 189, height: 75 },
 ];
@@ -40,9 +42,15 @@ const buildings = [
   },
   {
     id: 'c', name: 'Building C', page: 'Personal Interests', href: './interests.html',
-    entrance: { x: 594, y: 686 }, door: { x: 594, y: 628 }, radius: 32,
-    sprite: { texture: 'building-c', x: 401, y: 663 },
-    footprint: { points: [[402, 609], [777, 609], [810, 581], [810, 632], [777, 658], [664, 657], [664, 662], [527, 662], [527, 657], [402, 657]] },
+    entrance: { x: 704, y: 604 }, radius: 32,
+    door: { x: 625, y: 584, bounds: { left: 601, top: 548, right: 650, bottom: 606 } },
+    sprite: { texture: 'building-c', x: 448, y: 699 },
+    footprint: {
+      points: [
+        [554, 502], [675, 502], [646, 549], [668, 562], [682, 586],
+        [641, 634], [603, 635], [547, 698], [449, 698],
+      ],
+    },
   },
 ];
 

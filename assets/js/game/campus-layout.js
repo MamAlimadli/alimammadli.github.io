@@ -12,6 +12,7 @@ const propTypes = {
   bin: { base: [7, 5], shadow: [7, 4] },
   lamp: { base: [5, 4], shadow: [8, 4] },
   sign: { base: [60, 10], shadow: [58, 10] },
+  'building-c-sign': { base: [36, 6], shadow: [37, 6] },
   fountain: { base: [35, 13], shadow: [33, 10] },
   flag: { base: [5, 4], shadow: [8, 3], originX: 4 / 52 },
 };
@@ -48,7 +49,7 @@ const plantings = [
   ['flowers', 352, 806, 1.2], ['shrub', 390, 804], ['gold-shrub', 393, 834], ['flowers', 460, 821],
   ['shrub', 478, 863], ['flowers', 563, 897], ['gold-shrub', 579, 869],
   ['flowers', 625, 866, 1.1], ['shrub', 718, 828], ['flowers', 719, 925], ['shrub', 744, 927],
-  ['planter', 465, 645], ['planter', 697, 653], ['planter', 542, 722], ['planter', 659, 722],
+  ['planter', 687, 480], ['planter', 754, 514], ['planter', 634, 688], ['planter', 746, 686],
   ['shrub', 527, 375], ['flowers', 551, 382], ['flowers', 737, 382], ['shrub', 771, 387],
   ['planter', 628, 336], ['planter', 771, 336], ['flowers', 948, 829], ['gold-shrub', 989, 847],
   ['planter', 1007, 682, 0.84], ['planter', 1272, 687, 0.84],
@@ -64,11 +65,11 @@ const furniture = [
   ['bench', 837, 713, 0.92], ['bench', 913, 713, 0.92],
   ['bench', 1101, 738, 0.94], ['bench', 1189, 738, 0.94],
   ['bench', 144, 553, 0.92], ['bench', 587, 362, 0.92], ['bench', 806, 354, 0.92],
-  ['table', 475, 696], ['table', 726, 696],
-  ['bin', 510, 711], ['bin', 762, 704], ['bin', 1299, 568], ['bin', 206, 559],
+  ['table', 718, 529], ['table', 684, 673], ['building-c-sign', 757, 642],
+  ['bin', 754, 542], ['bin', 723, 675], ['bin', 1299, 568], ['bin', 206, 559],
   ['lamp', 752, 883], ['lamp', 980, 883], ['lamp', 777, 752], ['lamp', 971, 752],
   ['lamp', 771, 590], ['lamp', 998, 554], ['lamp', 763, 372], ['lamp', 980, 366],
-  ['lamp', 232, 529], ['lamp', 391, 529], ['lamp', 515, 702], ['lamp', 691, 703],
+  ['lamp', 232, 529], ['lamp', 391, 529], ['lamp', 683, 548], ['lamp', 655, 643],
   ['lamp', 1050, 549], ['lamp', 1250, 547], ['lamp', 1262, 750], ['lamp', 1055, 750],
 ];
 

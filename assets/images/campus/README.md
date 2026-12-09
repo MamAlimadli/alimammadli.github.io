@@ -1,6 +1,6 @@
 # Campus artwork
 
-The runtime loads 25 WebP files listed in `assets/js/game/campus-assets.js`. The original images remain in `references/`. Five local references are available. The complete campus composition shown in the conversation guided the layout while a standalone `campus-map.png` is still pending.
+The runtime loads 26 WebP files listed in `assets/js/game/campus-assets.js`. The original images remain in `references/`. Five local references are available. The complete campus composition shown in the conversation guided the layout while a standalone `campus-map.png` is still pending.
 
 ## Buildings
 
@@ -10,16 +10,22 @@ Each image has transparent space around the silhouette. The world anchor is the 
 | --- | --- | --- | --- |
 | `building-a.webp` | 420 × 222 | 923, 526 | Hand-traced crop from `building-a.png`. East frontage, corner atrium, and entry stairs. |
 | `building-b.webp` | 388 × 222 | 67, 507 | Hand-traced crop from `building-b.png`. West frontage, cylindrical glass atrium, and entry stairs. |
-| `building-c.webp` | 410 × 148 | 401, 663 | ImageGen adaptation of the outdoor-tables photograph, using the Library artwork for style. Separate tables and chairs flank the door. |
+| `building-c.webp` | 235 × 353 | 448, 699 | Building C redraw with a broader north–south footprint, larger lettering, and the glass entrance facing the eastern plaza. Separate tables and chairs flank the door. |
 | `library.webp` | 394 × 211 | 542, 284 | Hand-traced crop from `library.png`. North terrace frontage with its broad windows, bookshelves, roof, and steps. |
 
 The traced facades retain some planting and furnishings painted into the source artwork. The surrounding scenery and Building C seating use movable objects with their own anchors. The art depicts the campus for gameplay and remains an approximation of the real buildings.
 
-### Building C generation prompt
+### Building C generation prompts
 
-The built-in ImageGen tool used the local Building C and Library references in that order. The resulting transparent PNG was cropped and scaled for the runtime WebP.
+The built-in ImageGen tool used the existing east-facing Building C sprite and the Building A reference to redraw the broader building. It used the campus monument sign as the reference for the new plaque. Both transparent PNGs were cropped and scaled proportionally for the runtime WebPs.
 
-> Use case: style-transfer. Create one clean isolated HD pixel-art RGBA building sprite for a browser RPG, from the Building C reference (subject) and matching the Library reference (pixel-art style and elevated viewpoint only). Depict ADA University Building C as a long, broad, low, two-story academic pavilion. Match its broad continuous upper glass wall, cream limestone frame, centered entrance with projecting slate canopy, entry stairs, and prominent dark C with a thin red underline on the upper-right stone pier. Emphasize horizontal proportions and a visible low flat roof. Use a 2.5D elevated camera, nearly horizontal front edges, a modest visible right wall receding toward the upper right, warm sunlight from upper left, mint and deep blue-green glass, warm limestone, small crisp square pixel clusters. The entry door is in the middle of the front face. Include only the structure, attached entry stairs and canopy, without terrain, enclosing platform, trees, outdoor tables, people, text beyond C, map elements, or a cast shadow outside the silhouette. Outdoor seating is handled by a separate game sprite. Entire silhouette with padding, true transparent background. No rectangular backdrop, no haze or antialias blur. Wide landscape composition.
+**Building**
+
+> Image 1 is the edit target, the upright east-facing sprite of ADA University Building C. Image 2 is the style reference for natural architecture, glazing detail, and orthographic pixel art. Rebuild Building C as a more substantial, wider two-story academic building. Maintain the existing orientation exactly: the long north–south roof edge rises from LOWER LEFT to UPPER RIGHT on screen, the short south end is at bottom left, and the long east-facing glass wall and canopy doorway face RIGHT toward an off-canvas plaza. Keep this long axis close to vertical with a slight northeast lean, roughly 25–32 degrees from vertical. Physically deepen the building from east to west so the solid south end wall and roof become about 40% broader overall while the east-facing door still reads as the same central side entrance. Work from architectural form, not a stretch or skew. Orthographic elevated 2.5D RPG camera, strictly parallel matching roof and foundation edges, vertical wall corners, two evenly proportioned stories, natural roof depth and readable central door. Show the east facade clearly with tall turquoise panes, crisp vertical mullions, transoms and subtle warm reflections; keep HVAC units to scale. The short end is cream limestone with restrained architectural detail and no entrance. Place a large, bold dark capital C with a burgundy underline on a broad cream stone pier on the upper-right east facade, readable from gameplay scale. Central right-hand doors, shallow slate canopy, compact right-facing entrance steps. Refined amber-beige limestone, deep blue-green glass, slate roof, hand-placed HD pixel clusters and warm upper-left sunlight matching Image 2. Target a portrait silhouette whose cropped width is 64–68% of its height. True transparent alpha, entirely isolated silhouette, no landscaping, streets, people, furniture, cast shadow outside the sprite, or signage besides the large letter C.
+
+**Identification plaque**
+
+> Create a single small permanent campus identification sign sprite, modeled on the provided cream limestone university monument sign. Its only legible text is exactly “BUILDING C” in one line of bold dark serif capitals, filling the face and easy to read when the whole image is scaled to 74 pixels wide. Match the reference's warm cream limestone, subtle burgundy underline, bevels, small horizontal stone plinth, and visible narrow dark east side. Wide landscape silhouette around 2.5:1, near front-facing elevated orthographic 2.5D RPG view with upright letters. Crisp detailed HD pixel art, upper-left sun, simple restrained styling, transparent alpha around the complete sign. No posts, no surrounding pavement, other words, plants, environmental props, or detached shadow.
 
 ## Ground textures
 
@@ -47,3 +53,4 @@ Props use a bottom-center anchor by default. The flag uses the bottom of its pol
 | `shrub`, `flowers`, `gold-shrub`, `planter` | 41 × 32, 43 × 34, 38 × 33, 55 × 37 | Beds, plaza edges, and entrances |
 | `bench`, `table`, `bin`, `lamp` | 47 × 31, 64 × 65, 18 × 30, 19 × 48 | Seating, Building C terrace, and paths |
 | `sign`, `fountain`, `flag` | 126 × 76, 74 × 49, 52 × 73 | Main gate, planted island, and central plaza |
+| `building-c-sign` | 78 × 27 | Limestone plaque at Building C’s plaza entrance, anchored at 757, 642 |

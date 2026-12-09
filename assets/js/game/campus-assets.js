@@ -3,7 +3,7 @@ const files = {
   terrain: ['grass', 'grass-detail', 'grass-flowers', 'stone', 'concrete', 'asphalt', 'curb'],
   environment: [
     'oak', 'pink-tree', 'pine', 'shrub', 'flowers', 'gold-shrub', 'planter',
-    'bench', 'table', 'bin', 'lamp', 'sign', 'fountain', 'flag',
+    'bench', 'table', 'bin', 'lamp', 'sign', 'building-c-sign', 'fountain', 'flag',
   ],
 };
 
