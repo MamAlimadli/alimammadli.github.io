@@ -7,6 +7,8 @@ import { createTerrain } from './terrain.js';
 import { createPathfinder } from './pathfinder.js';
 import { Player } from './player.js';
 import { preloadPlayerSprite, createPlayerSprite, updatePlayerSprite } from './player-art.js';
+import { preloadNpcSprites } from './npcs/art.js';
+import { createNpcController } from './npcs/controller.js';
 
 const controls = {
   arrowleft: [-1, 0], a: [-1, 0],
@@ -29,6 +31,7 @@ export function createCampusScene(Phaser, ui, audio) {
     preload() {
       for (const { key, url } of campusImages) this.load.image(key, url);
       preloadPlayerSprite(this.load);
+      preloadNpcSprites(this.load);
     }
 
     create() {
@@ -50,6 +53,8 @@ export function createCampusScene(Phaser, ui, audio) {
       this.sprite.on(Phaser.Animations.Events.ANIMATION_START, footContact);
       this.sprite.on(Phaser.Animations.Events.ANIMATION_UPDATE, footContact);
       this.syncPlayerView();
+      this.npcs = createNpcController(this, terrain, this.findPath, ui.gameArea);
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.npcs.destroy());
       this.configureCamera();
       this.configureControls();
 
@@ -117,6 +122,10 @@ export function createCampusScene(Phaser, ui, audio) {
         if ((key === 'e' || key === 'enter') && this.activeBuilding) {
           event.preventDefault();
           if (!event.repeat) ui.enter();
+          return;
+        }
+        if (key === 'e' && !event.repeat && this.npcs.talk(this.player, this.activeBuilding)) {
+          event.preventDefault();
           return;
         }
         if (!Object.hasOwn(controls, key)) return;
@@ -220,6 +229,7 @@ export function createCampusScene(Phaser, ui, audio) {
       }
 
       this.syncPlayerView();
+      this.npcs.update(delta, this.player, this.activeBuilding);
       audio.update(this.player, time);
       this.effects.update(time, this.cameras.main.worldView, this.activeBuilding);
       if (this.target) this.drawRoute();

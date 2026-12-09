@@ -14,7 +14,7 @@
   <main class="campus" aria-label="ADA University campus game">
     <div id="campus-game" tabindex="0" role="region" aria-label="Campus play area" aria-describedby="campus-controls"></div>
     <p class="visually-hidden" id="campus-controls">
-      Click or tap a path to walk. You can also use the arrow keys or WASD. Press E or Enter when you reach a doorway.
+      Click or tap a path to walk. You can also use the arrow keys or WASD. Press E or Enter when you reach a doorway. Press E to talk when you are near the security guard.
     </p>
     <nav class="campus-nav" aria-label="Campus navigation">
       <a class="hud-control home-link" href="./index.html">
@@ -33,6 +33,10 @@
         <span id="entrance-page"></span>
       </div>
       <a id="enter-building" class="enter-control">Enter <kbd>E</kbd></a>
+    </section>
+    <section id="guard-interaction" class="guard-interaction" aria-label="Campus security" hidden>
+      <p id="guard-dialogue" role="status" hidden>Welcome to ADA! Enjoy exploring the campus.</p>
+      <button type="button" aria-controls="guard-dialogue" aria-expanded="false"><kbd aria-hidden="true">E</kbd><span>Talk</span></button>
     </section>
     <div class="campus-hud" data-visible="true">
       <span class="location-mark" aria-hidden="true"></span>

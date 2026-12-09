@@ -82,3 +82,21 @@
 
 - Recreated the approved reference's burgundy and navy composition with local Playfair Display and Inter, a transparent navigation bar, and a viewport-height hero. Used Ali's real photograph with a refined transparency mask and a CSS fade. The background is an adapted ADA University Library photograph licensed CC BY 3.0. [Photograph and license](https://commons.wikimedia.org/wiki/File:ADA_University_Library_building.jpg)
 - Moved the playable campus preview and animated sprite below the hero. Verified its scroll link, five navigation links, both main buttons, campus startup, and the stacked mobile layout in Chrome at 1600, 1280, 820, 390, and 320 px. The browser reported no console or missing asset errors.
+
+## Phase 6.5 · Campus NPCs
+
+| NPC | Campus behavior | Walking speed |
+| --- | --- | --- |
+| Campus security | Stays beside the main entrance path and occasionally looks around. Nearby visitors can press E or tap **Talk**. Press E again, tap Talk again, or walk away to dismiss the greeting. | Stationary |
+| Student 1 | Beige jacket and backpack. Walks between the Library and Building A, with occasional 3–7 second pauses. | 75% |
+| Student 2 | Burgundy hoodie and backpack. Walks from Building B to the central plaza and sometimes reverses direction. | 80% |
+| Laptop student | Sits at the existing upper outdoor table beside Building C and occasionally types. | Seated |
+| Ismail M. | Navy suit and burgundy tie. Loops continuously around the Library and central plaza. His label appears within 110 world pixels. | 60% |
+| Headphones student 1 | Green hoodie and dark headphones. Circles the fountain and pauses briefly. | 70% |
+| Headphones student 2 | White jacket and headphones. Walks independently between Buildings C and B. | 75% |
+
+Walking speeds are relative to the player's speed. The five routes use the existing pathfinder once during scene creation and randomize starting points along the resulting paths. Characters slow near walkers in front of them. Brief crossings are possible on shared paths, since the characters use no hard collision. The guard panel gives the building entrance action priority.
+
+The copied source sheet is `assets/images/characters/npcs/references/npc-reference.png.jpeg`. The 640 × 420 transparent runtime atlas, `assets/images/characters/npcs/npc-sprites.png`, contains 96 directional poses and eight seated poses in 40 × 60 cells with a shared foot baseline. Walk cycles use 7 FPS. The original concept has oblique front views and a limited set of seated poses, so those animations use the closest supplied frames. The seated extraction removes the illustrated furniture and uses the campus table and chair. Ali confirmed permission for the professor's name and likeness.
+
+Desktop Chrome and phone emulation verified seven actors, directional animation and feet-based depth, the guard's keyboard and touch controls, seated typing, the professor label, and the hidden-page movement pause. All walking routes passed terrain and entrance clearance checks. Entering and returning from each of the four buildings preserved the player position and seven-actor count. Verified 3% wind and the fountain's 8% cap, 153-world-pixel radius, smooth fade, and single loop. Local frame samples measured 16.7 ms median intervals and 16.7–16.8 ms at the 95th percentile in desktop Chrome and phone emulation. Physical device performance remains unmeasured.
