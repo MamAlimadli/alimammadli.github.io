@@ -77,3 +77,8 @@
 - Added the supplied Counter-Strike 2, swimming, cycling, and chess images and descriptions to their existing cards. The complete CS2 logo retains its exact source colors. The pool fills its wide image area, and the cycling framing keeps the bicycle and illuminated Flame Towers visible.
 - Converted the Downloads files from JPEG to local WebP copies totaling about 207 KiB and checked for source metadata. Ali confirmed permission for all four images. The chess card credits Alan Light under CC BY-SA 3.0. [Asset sources and permissions](assets/images/phase-6.md)
 - Verified all nine cards and images in Chrome at 1440, 820, 390, and 320 px from a simulated GitHub Pages subdirectory. The layouts used three, two, and one columns as expected. Hover motion, reduced motion, and desktop accessibility checks passed. The browser reported no broken requests or console errors.
+
+### ADA-inspired homepage
+
+- Recreated the approved reference's burgundy and navy composition with local Playfair Display and Inter, a transparent navigation bar, and a viewport-height hero. Used Ali's real photograph with a refined transparency mask and a CSS fade. The background is an adapted ADA University Library photograph licensed CC BY 3.0. [Photograph and license](https://commons.wikimedia.org/wiki/File:ADA_University_Library_building.jpg)
+- Moved the playable campus preview and animated sprite below the hero. Verified its scroll link, five navigation links, both main buttons, campus startup, and the stacked mobile layout in Chrome at 1600, 1280, 820, 390, and 320 px. The browser reported no console or missing asset errors.
