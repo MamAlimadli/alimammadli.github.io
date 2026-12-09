@@ -71,3 +71,9 @@
 
 - Restored the classroom and certificate presentation photos from the originals after Ali confirmed publication permission for every pupil shown. The lossless 1600 × 1200 WebP copies preserve the original pixels outside the areas that obscure personal certificate information. [Photo copies and permissions](assets/images/phase-6.md)
 - Verified in Chrome at 1440, 390, and 320 px that all three Hour of Code photographs open from the gallery into the lightbox with the same source files and original proportions. Keyboard navigation, touch controls, and focus return passed. Chrome reported no image loading or console errors.
+
+### Remaining Personal Interests images
+
+- Added the supplied Counter-Strike 2, swimming, cycling, and chess images and descriptions to their existing cards. The complete CS2 logo retains its exact source colors. The pool fills its wide image area, and the cycling framing keeps the bicycle and illuminated Flame Towers visible.
+- Converted the Downloads files from JPEG to local WebP copies totaling about 207 KiB and checked for source metadata. Ali confirmed permission for all four images. The chess card credits Alan Light under CC BY-SA 3.0. [Asset sources and permissions](assets/images/phase-6.md)
+- Verified all nine cards and images in Chrome at 1440, 820, 390, and 320 px from a simulated GitHub Pages subdirectory. The layouts used three, two, and one columns as expected. Hover motion, reduced motion, and desktop accessibility checks passed. The browser reported no broken requests or console errors.

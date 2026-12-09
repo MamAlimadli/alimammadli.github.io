@@ -119,6 +119,12 @@ h3, h4, blockquote, ul, ol { margin: 0; }
 .interest-photo { overflow: hidden; background: #202822; }
 .interest-photo img { width: 100%; height: 190px; object-fit: cover; transition: transform 400ms ease; }
 .interest-photo-top img { object-position: center 12%; }
+.interest-photo-pool img { object-position: center 72%; }
+.interest-photo-framed { background: radial-gradient(ellipse at center, #273132, #151a1d 80%); }
+.interest-photo-framed img { object-fit: contain; }
+.interest-photo-logo img { padding: 10px; }
+.interest-copy .interest-credit { font-size: .75rem; }
+.interest-credit a { color: inherit; text-underline-offset: 3px; }
 .interest-crest { background: #202b29; }
 .interest-crest img { padding: 19px; object-fit: contain; }
 .interest-card:hover img { transform: scale(1.035); }

@@ -1,6 +1,6 @@
 # Phase 6 images
 
-All 14 requested originals were found in Downloads and left there. The 13 files below are the site’s WebP copies. The copies omit source image metadata.
+All 18 supplied originals were found in Downloads and left there. The 17 files below are the site’s WebP copies. The copies omit source image metadata.
 
 | Supplied filename | Site copy | Preparation |
 | --- | --- | --- |
@@ -17,8 +17,13 @@ All 14 requested originals were found in Downloads and left there. The 13 files 
 | `interest-tennis.jpg` | `interests/tennis.webp` | Supplied rackets and court photograph resized for the card |
 | `interest-cinema.jpg` | `interests/cinema.webp` | Supplied photograph cropped to show the cinema screen |
 | `interest-football.jpg` | `interests/football.webp` | Supplied Real Madrid crest with exterior white background removed |
+| `interest-cs2.png.jpeg` | `interests/cs2.webp` | Lossless copy of the complete supplied logo at source dimensions |
+| `interest-swimming.png.jpeg` | `interests/swimming.webp` | WebP conversion at source dimensions |
+| `interest-cycling.png.jpeg` | `interests/cycling.webp` | Framing and resize preserve the bicycle and illuminated Flame Towers |
+| `interest-chess.png.jpeg` | `interests/chess.webp` | WebP conversion of Alan Light’s [ChessSet.jpg](https://commons.wikimedia.org/wiki/File:ChessSet.jpg), shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
 ## Publication review
 
 - Ali confirmed publication permission from all four Team 42 members and for every pupil in the two indoor Hour of Code photographs. The gallery copies keep personal certificate information obscured.
 - Ali also confirmed permission for the uploaded cinema image, Real Madrid crest, and visible vehicle registration plates. `project1-team.jpg` remains outside the repository pending permission specific to that photo.
+- Ali confirmed public portfolio use for the four supplied CS2, swimming, cycling, and chess assets. The chess card credits the independently verified Creative Commons source. [Valve’s Counter-Strike trademark notice](https://store.steampowered.com/legal/trademark_policy)
