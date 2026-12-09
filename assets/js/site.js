@@ -1,4 +1,4 @@
-import { profile, repositoryUrl } from './site-config.js';
+import { profile, contact, repositoryUrl } from './site-config.js';
 
 const header = document.querySelector('[data-site-header]');
 const toggle = header.querySelector('.menu-toggle');
@@ -23,56 +23,33 @@ document.addEventListener('pointerdown', event => {
 
 header.dataset.menuReady = '';
 
-const profileFields = {
-  '[data-profile-initials]': profile.initials,
-  '[data-profile-name]': profile.name,
-  '[data-profile-introduction]': profile.introduction,
-  '[data-profile-biography]': profile.biography,
-};
-
-for (const [selector, value] of Object.entries(profileFields)) {
-  const element = document.querySelector(selector);
-  if (element && value) element.textContent = value;
+for (const [field, value] of Object.entries(profile)) {
+  for (const element of document.querySelectorAll(`[data-profile-${field}]`)) {
+    element.textContent = value;
+  }
 }
 
 const repository = document.querySelector('[data-repository-url]');
 if (repositoryUrl) repository.href = repositoryUrl;
 else repository.hidden = true;
 
-const portrait = document.querySelector('[data-profile-photo]');
-if (portrait && profile.photo) {
-  const photo = new Image();
-  photo.alt = `Portrait of ${profile.name}`;
-  photo.onload = () => {
-    portrait.replaceWith(photo);
-    document.querySelector('[data-photo-placeholder]').hidden = true;
-  };
-  photo.src = profile.photo;
-}
-
-function link(label, href) {
-  const element = document.createElement('a');
-  element.textContent = label;
-  element.href = href;
-  return element;
-}
-
-const email = document.querySelector('[data-profile-email]');
-if (email && profile.email) {
-  email.replaceChildren(link(profile.email, `mailto:${profile.email}`));
-}
-
-const social = document.querySelector('[data-profile-social]');
-if (social && profile.socialLinks.length) {
-  const list = document.createElement('ul');
-  list.className = 'social-links';
-
-  for (const { label, url } of profile.socialLinks) {
-    if (!label || !/^https?:\/\//i.test(url)) continue;
-    const item = document.createElement('li');
-    item.append(link(label, url));
-    list.append(item);
+for (const element of document.querySelectorAll('[data-contact]')) {
+  const setting = contact[element.dataset.contact];
+  if (!setting) continue;
+  let url;
+  try {
+    url = new URL(setting.href);
+  } catch {
+    continue;
   }
+  if (!['https:', 'mailto:'].includes(url.protocol)) continue;
 
-  if (list.children.length) social.replaceChildren(list);
+  const link = element instanceof HTMLAnchorElement ? element : document.createElement('a');
+  link.href = url.href;
+  link.textContent = setting.label;
+  if (url.protocol === 'https:') {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+  if (link !== element) element.replaceWith(link);
 }

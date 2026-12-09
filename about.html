@@ -3,19 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Biography section of the campus portfolio.">
-  <title>About Me · Campus Portfolio</title>
+  <meta name="description" content="Ali Mammadli’s education, technical interests, achievements and volunteering.">
+  <title>About Me · Ali Mammadli</title>
   <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/portfolio.css">
   <script type="module" src="./assets/js/site.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap" data-site-header>
-    <a class="brand" href="./index.html">
-      <span class="brand-mark" aria-hidden="true" data-profile-initials>YN</span>
-      <span>Portfolio</span>
-    </a>
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true" data-profile-initials>AM</span><span data-profile-name>Ali Mammadli</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
     </button>
@@ -33,16 +31,44 @@
       <p class="site-kicker">Library</p>
       <h1>About Me</h1>
     </header>
-    <section class="content-card reveal" aria-labelledby="biography-title">
-      <h2 id="biography-title">Biography</h2>
-      <p data-profile-biography>My biography will go here.</p>
+    <section class="content-card wide-card biography-card reveal" aria-labelledby="bio-title">
+      <h2 id="bio-title">Biography</h2>
+      <p>I am Ali Mammadli, a Mathematics student at ADA University. I graduated from Baku European School in 2026. My academic interests include mathematics, programming, logical reasoning and technology.</p>
+      <p>Throughout my education, I have participated in academic olympiads, sporting competitions and volunteering activities. These experiences have helped me develop discipline, teamwork, communication and problem-solving skills.</p>
     </section>
-    <div class="section-actions">
-      <a class="button button--secondary" href="./campus.html">Back to campus</a>
+    <div class="about-grid">
+      <section class="content-card" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <ol class="education-timeline">
+          <li><span class="timeline-date">2026–Present</span><h3>ADA University</h3><p>Mathematics</p></li>
+          <li><span class="timeline-date">2026</span><h3>Baku European School</h3><p>Graduated in 2026</p></li>
+        </ol>
+      </section>
+      <section class="content-card" aria-labelledby="skills-title">
+        <h2 id="skills-title">Programming and technical skills</h2>
+        <ul class="tag-list"><li>JavaScript</li><li>Python</li><li>Mathematical reasoning</li><li>Logical problem-solving</li><li>Robotics</li><li>Digital electronics</li><li>Video editing</li></ul>
+      </section>
+      <section class="content-card" aria-labelledby="languages-title">
+        <h2 id="languages-title">Languages</h2>
+        <ul class="tag-list"><li>Azerbaijani</li><li>English</li><li>Russian</li><li>Turkish</li></ul>
+      </section>
+      <section class="content-card" aria-labelledby="achievements-title">
+        <h2 id="achievements-title">Achievements</h2>
+        <ul class="detail-list"><li>Multiple medals in jiu-jitsu competitions.</li><li>Medals and achievements in academic olympiads.</li></ul>
+      </section>
+      <section class="content-card wide-card volunteering-card" aria-labelledby="volunteering-title">
+        <h2 id="volunteering-title">Volunteering</h2>
+        <p>Volunteering with BCC organization and at sporting events.</p>
+        <ul class="detail-list event-list">
+          <li>Formula 1 Azerbaijan Grand Prix</li><li>Qarabağ FK UEFA Champions League matches</li>
+          <li>Qarabağ FK European competition matches</li><li>Azerbaijan national football team matches</li>
+        </ul>
+      </section>
     </div>
+    <div class="section-actions"><a class="button button--secondary" href="./campus.html">Back to campus</a></div>
   </main>
   <footer class="site-footer wrap">
-    <span>ADA University Campus Portfolio</span>
+    <span>Ali Mammadli · ADA University</span>
     <a class="footer-link" href="https://github.com/MamAlimadli/alimammadli.github.io-" data-repository-url>GitHub repository<span class="external-icon" aria-hidden="true">↗</span></a>
   </footer>
 </body>

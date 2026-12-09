@@ -3,19 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Personal interests section of the campus portfolio.">
-  <title>Personal Interests · Campus Portfolio</title>
+  <meta name="description" content="Ali Mammadli’s interests outside the classroom, from automotive engineering to sports, cinema and games.">
+  <title>Beyond Academics · Ali Mammadli</title>
   <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/portfolio.css">
   <script type="module" src="./assets/js/site.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap" data-site-header>
-    <a class="brand" href="./index.html">
-      <span class="brand-mark" aria-hidden="true" data-profile-initials>YN</span>
-      <span>Portfolio</span>
-    </a>
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true" data-profile-initials>AM</span><span data-profile-name>Ali Mammadli</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
     </button>
@@ -31,18 +29,79 @@
   <main class="portfolio-main wrap" id="main" tabindex="-1">
     <header class="section-heading reveal">
       <p class="site-kicker">Building C</p>
-      <h1>Personal Interests</h1>
+      <h1>Beyond Academics.</h1>
+      <p class="page-intro">Discover what inspires me outside the classroom.</p>
     </header>
-    <section class="content-card reveal" aria-labelledby="interests-title">
-      <h2 id="interests-title">Interests and activities</h2>
-      <p>My interests and activities will go here.</p>
-    </section>
-    <div class="section-actions">
-      <a class="button button--secondary" href="./campus.html">Back to campus</a>
+    <div class="interest-grid reveal">
+      <article class="content-card interest-card interest-featured">
+        <div class="interest-photo"><img src="./assets/images/interests/cars.webp" width="591" height="1050" loading="lazy" decoding="async" alt="Close-up of a black sports car with registration plates blurred"></div>
+        <div class="interest-copy">
+          <h2>Cars &amp; Automotive Engineering</h2>
+          <p>I have a strong passion for automobiles. I enjoy learning about automotive components, engines, vehicle design and the engineering behind different cars.</p>
+        </div>
+      </article>
+      <article class="content-card interest-card">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-2 5h-4l-2-5 4-3ZM12 8V3m4 8 4 1m-6 4 2 4m-6-4-2 4m0-9-4 1"/></svg></span>
+        <div class="interest-copy">
+          <h2>Football</h2>
+          <p>Football is my favorite sport, and Real Madrid is my favorite club. I enjoy following football matches and the competitive atmosphere of the sport.</p>
+          <p class="club-phrase">Hala Madrid!</p>
+        </div>
+      </article>
+      <article class="content-card interest-card interest-f1">
+        <div class="interest-photo"><img src="./assets/images/interests/f1.webp" width="820" height="934" loading="lazy" decoding="async" alt="View of the Azerbaijan Grand Prix street circuit from the stands"></div>
+        <div class="interest-copy">
+          <h2>Formula 1</h2>
+          <p>I am a motorsport enthusiast with a particular interest in Formula 1. I am fascinated by racing strategy, automotive technology and the engineering behind Formula 1 cars.</p>
+        </div>
+      </article>
+      <article class="content-card interest-card">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6 6q8 2 12 12M6 18q3-7 12-12"/></svg></span>
+        <div class="interest-copy">
+          <h2>Tennis</h2>
+          <p>I enjoy playing tennis as a recreational sport that combines precision, concentration and coordination.</p>
+        </div>
+      </article>
+      <article class="content-card interest-card">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4zm0 0-1-4 16-3 1 4M7 5l3 4m3-5 3 4"/></svg></span>
+        <div class="interest-copy">
+          <h2>Cinema</h2>
+          <p>Watching movies is one of my favorite ways to spend my free time. I enjoy discovering different stories and cinematic experiences.</p>
+        </div>
+      </article>
+      <article class="content-card interest-card">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20h12M8 17h8l-1-3c3-6 0-9-4-10v3L6 11l3 2 3-1-4 5Z"/></svg></span>
+        <div class="interest-copy">
+          <h2>Chess</h2>
+          <p>I enjoy playing chess because it combines strategic thinking, logical reasoning and problem-solving.</p>
+        </div>
+      </article>
+      <article class="content-card interest-card">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="8" r="2"/><path d="m3 12 6-5 5 4m-9 4q2-2 4 0t4 0 4 0 4 0M3 19q2-2 4 0t4 0 4 0 4 0"/></svg></span>
+        <div class="interest-copy">
+          <h2>Swimming</h2>
+          <p>Swimming is one of the recreational activities I enjoy in my free time.</p>
+        </div>
+      </article>
+      <article class="content-card interest-card">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="m5 16 4-7 4 7H5m8 0 4-9-1-2h3M7 9h4"/></svg></span>
+        <div class="interest-copy">
+          <h2>Cycling</h2>
+          <p>I enjoy cycling and spending time outdoors.</p>
+        </div>
+      </article>
+      <article class="content-card interest-card">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10c2 0 3 3 4 7 .5 2-1.5 3-3 2l-3-2H9l-3 2c-1.5 1-3.5 0-3-2 1-4 2-7 4-7Z M8 10v4m-2-2h4m6-1h.1m2 2h.1"/></svg></span>
+        <div class="interest-copy">
+          <h2>Gaming</h2>
+          <p>My favorite video game is Counter-Strike 2. I enjoy its competitive nature, strategic gameplay and emphasis on teamwork.</p>
+        </div>
+      </article>
     </div>
+    <div class="section-actions"><a class="button button--secondary" href="./campus.html">Back to campus</a></div>
   </main>
   <footer class="site-footer wrap">
-    <span>ADA University Campus Portfolio</span>
+    <span>Ali Mammadli · ADA University</span>
     <a class="footer-link" href="https://github.com/MamAlimadli/alimammadli.github.io-" data-repository-url>GitHub repository<span class="external-icon" aria-hidden="true">↗</span></a>
   </footer>
 </body>
