@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore an interactive portfolio inspired by ADA University.">
+  <title>Home · Campus Portfolio</title>
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script type="module" src="./assets/js/site.js"></script>
+  <script type="module" src="./assets/js/home.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap" data-site-header></header>
+  <main class="wrap" id="main">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <div class="portrait" role="img" aria-label="Profile photograph placeholder" data-profile-photo>
+          <span class="portrait-silhouette" aria-hidden="true"></span>
+        </div>
+        <div>
+          <p class="eyebrow">An interactive portfolio</p>
+          <h1 id="home-title" data-profile-name>Your Name</h1>
+          <p class="introduction" data-profile-introduction>A short personal introduction goes here.</p>
+        </div>
+        <a class="button" href="./campus.html">Start exploring</a>
+      </div>
+      <figure class="map-preview">
+        <canvas id="campus-preview" width="1440" height="1008" role="img" aria-label="Illustrated map of the ADA University campus"></canvas>
+        <figcaption><span>Campus map</span><span>ADA University</span></figcaption>
+      </figure>
+    </section>
+    <section class="portfolio-directory" aria-labelledby="portfolio-title">
+      <h2 id="portfolio-title">Portfolio</h2>
+      <div class="directory-grid">
+        <a class="directory-card" href="./about.html"><span class="building-code" aria-hidden="true">L</span><span><small>Library</small><strong>About Me</strong></span></a>
+        <a class="directory-card" href="./projects.html"><span class="building-code" aria-hidden="true">A</span><span><small>Building A</small><strong>Projects</strong></span></a>
+        <a class="directory-card" href="./contact.html"><span class="building-code" aria-hidden="true">B</span><span><small>Building B</small><strong>Contact</strong></span></a>
+        <a class="directory-card" href="./interests.html"><span class="building-code" aria-hidden="true">C</span><span><small>Building C</small><strong>Personal Interests</strong></span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap" data-site-footer></footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Walk around ADA University and enter four buildings to explore the portfolio.">
+  <title>Campus · Campus Portfolio</title>
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script defer src="./assets/vendor/phaser-3.90.0.min.js"></script>
+  <script type="module" src="./assets/js/site.js"></script>
+  <script type="module" src="./assets/js/game/main.js"></script>
+</head>
+<body class="campus-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap" data-site-header></header>
+  <main class="wrap campus-main" id="main">
+    <div class="campus-heading">
+      <h1>Explore the campus</h1>
+      <p id="campus-controls">Click or tap a path to walk. You can also use the arrow keys or WASD.</p>
+    </div>
+    <div class="campus-layout">
+      <section class="game-panel" aria-label="Campus game">
+        <div id="campus-game" tabindex="0" role="region" aria-label="Campus play area" aria-describedby="campus-controls"></div>
+        <div class="game-status">
+          <p id="game-status" role="status">Preparing the campus…</p>
+          <a id="enter-building" class="button button-small" hidden>Enter</a>
+        </div>
+      </section>
+      <aside class="campus-directory" aria-labelledby="destination-title">
+        <h2 id="destination-title">Campus buildings</h2>
+        <p>Choose a building to walk to its entrance.</p>
+        <div id="destinations" class="destinations"></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer wrap" data-site-footer></footer>
+</body>
+</html>
