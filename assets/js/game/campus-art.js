@@ -108,9 +108,9 @@ function paintGardens(ctx, map, imageFor) {
   ctx.fillRect(pool.x + 5, pool.y + 5, pool.width - 10, pool.height - 10);
   ctx.fillStyle = '#649994';
   ctx.fillRect(pool.x + 8, pool.y + 9, pool.width - 16, pool.height - 15);
-  ctx.fillStyle = '#bde4c48f';
-  for (let i = 0; i < 16; i++) {
-    ctx.fillRect(pool.x + 10 + i * 9, pool.y + 10 + (i * 11) % 23, 6 + (i * 3) % 9, 1);
+  ctx.fillStyle = '#bde4c453';
+  for (let i = 0; i < 5; i++) {
+    ctx.fillRect(pool.x + 13 + i * 29, pool.y + 12 + (i * 7) % 22, 7 + (i * 3) % 11, 1);
   }
 }
 
@@ -134,26 +134,30 @@ function road(ctx, map, imageFor) {
   ctx.fillRect(981, 938, map.width - 981, 2);
 }
 
-function shadows(ctx, map) {
-  ctx.save();
-  ctx.fillStyle = '#182c2661';
-  ctx.filter = 'blur(5px)';
+function buildingShadows(ctx, buildings, dx, dy, color, blur) {
+  ctx.fillStyle = color;
+  ctx.filter = `blur(${blur}px)`;
   ctx.beginPath();
-  for (const { footprint: { points } } of map.buildings) {
-    points.forEach(([x, y], index) => {
-      if (index === 0) ctx.moveTo(x + 18, y + 11);
-      else ctx.lineTo(x + 18, y + 11);
-    });
+  for (const { footprint: { points } } of buildings) {
+    const [[x, y], ...rest] = points;
+    ctx.moveTo(x + dx, y + dy);
+    for (const [px, py] of rest) ctx.lineTo(px + dx, py + dy);
     ctx.closePath();
   }
   ctx.fill();
+}
 
-  ctx.fillStyle = '#203c2c65';
+function shadows(ctx, map) {
+  ctx.save();
+  buildingShadows(ctx, map.buildings, 17, 11, '#26392e49', 7);
+  buildingShadows(ctx, map.buildings, 3, 3, '#2432294f', 2);
+
+  ctx.fillStyle = '#20382a4d';
   ctx.filter = 'blur(2px)';
   ctx.beginPath();
   for (const { x, y, scale, shadow: [rx, ry] } of map.props) {
-    const width = rx * scale;
-    const height = ry * scale;
+    const width = rx * scale * 0.92;
+    const height = ry * scale * 0.86;
     const centerX = x + width * 0.54;
     const centerY = y + height * 0.23;
     ctx.moveTo(centerX + width, centerY);

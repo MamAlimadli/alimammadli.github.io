@@ -25,6 +25,12 @@ Click or tap a path to walk. Select a door or its ground marker to go to the ent
 
 At a doorway, use the contextual **Enter** button or press **E** or **Enter**. **Back to campus** restores the position saved in the current browser tab. **Start Exploring** from Home begins at the main entrance. The campus preview and navigation links resume the saved position.
 
+## Campus ambience
+
+Open **Sound off** in the lower-right corner and choose **Enable sound**. The same panel contains **Mute sound** and the master-volume slider. The campus loads its four audio samples on request and remembers the volume. Browser tab visibility and navigation stop the soundscape. [Sample sources](assets/audio/README.md)
+
+The fountain and pool have small pixel-art water effects. The flag, selected canopies, and entrance markers animate while visible. The ground and shadow layers remain cached. Reduced-motion preferences keep the ambient visuals still.
+
 ## Customize
 
 - Set the initials, name, introduction, biography, approved photo path, email, social links, and repository URL in `assets/js/site-config.js`. Photo paths are relative to Home. Social links use `{ label, url }` entries. The HTML supplies fallback copy and navigation for browsers with scripts disabled. Mirror any final public copy in the corresponding HTML if it should also appear without scripts.

@@ -1,13 +1,18 @@
 import { campusMap } from './map.js';
 import { createCampusScene } from './campus-scene.js';
+import { CampusAudio } from './campus-audio.js';
+import { bindSoundControls } from './campus-sound-controls.js';
 
 const gameArea = document.querySelector('#campus-game');
 const status = document.querySelector('#game-status');
+const statusPanel = status.closest('.campus-hud');
+let statusTimer;
 const enter = document.querySelector('#enter-building');
 const entrancePanel = document.querySelector('#entrance-panel');
 const entranceName = document.querySelector('#entrance-name');
 const entrancePage = document.querySelector('#entrance-page');
 const menu = document.querySelector('.portfolio-menu');
+const soundMenu = document.querySelector('.sound-menu');
 const destinations = document.querySelector('#destinations');
 
 const walkButtons = campusMap.buildings.map(building => {
@@ -28,19 +33,29 @@ const walkButtons = campusMap.buildings.map(building => {
   return { walk, building };
 });
 
+const menus = [menu, soundMenu];
 document.addEventListener('pointerdown', event => {
-  if (menu.open && !menu.contains(event.target)) menu.open = false;
+  for (const panel of menus) {
+    if (panel.open && !panel.contains(event.target)) panel.open = false;
+  }
 });
-menu.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !menu.open) return;
-  menu.open = false;
-  menu.querySelector('summary').focus();
-});
+for (const panel of menus) {
+  panel.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !panel.open) return;
+    panel.open = false;
+    panel.querySelector('summary').focus();
+  });
+}
 
 const ui = {
   gameArea,
-  status(message) {
+  status(message, persistent = false) {
     if (status.textContent !== message) status.textContent = message;
+    clearTimeout(statusTimer);
+    statusPanel.dataset.visible = 'true';
+    if (!persistent) {
+      statusTimer = setTimeout(() => { statusPanel.dataset.visible = 'false'; }, 3600);
+    }
   },
   showEntrance(building) {
     if (building) {
@@ -71,6 +86,9 @@ const ui = {
 
 const Phaser = globalThis.Phaser;
 if (Phaser) {
+  const fountain = campusMap.props.find(prop => prop.texture === 'fountain');
+  const audio = new CampusAudio(fountain);
+  const disposeAudio = bindSoundControls(audio, soundMenu);
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: gameArea,
@@ -80,7 +98,8 @@ if (Phaser) {
     pixelArt: true,
     scale: { mode: Phaser.Scale.NONE },
     input: { keyboard: false },
-    scene: createCampusScene(Phaser, ui),
+    audio: { noAudio: true },
+    scene: createCampusScene(Phaser, ui, audio),
   });
   game.events.once(Phaser.Core.Events.READY, () => {
     game.canvas.setAttribute('aria-hidden', 'true');
@@ -91,8 +110,13 @@ if (Phaser) {
       }
     });
     sizeObserver.observe(gameArea);
-    game.events.once(Phaser.Core.Events.DESTROY, () => sizeObserver.disconnect());
+    game.events.once(Phaser.Core.Events.DESTROY, () => {
+      sizeObserver.disconnect();
+      clearTimeout(statusTimer);
+      disposeAudio();
+    });
   });
 } else {
-  ui.status('The campus game could not load. The Portfolio menu is available.');
+  soundMenu.hidden = true;
+  ui.status('The campus game could not load. The Portfolio menu is available.', true);
 }

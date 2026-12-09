@@ -39,3 +39,13 @@
 - Verified nine desktop, laptop, tablet, and phone viewport sizes in Chrome, plus every portfolio page at 320 px. Keyboard focus, the mobile menu, reduced motion, script-free content and navigation, and automated axe checks passed.
 - Verified the existing game under a repository subdirectory. All four entrances, 25 path checks, character animations, collisions, mobile tap-to-move, camera tracking, and position restoration passed. Home’s Start Exploring resets the session, while the campus preview resumes it.
 - No app console or asset errors were observed in Chrome. Physical phones and other browser engines were outside this verification run.
+
+## Campus immersion · Phase 5
+
+- Added four locally synthesized sounds and an opt-in, campus-only Web Audio mixer. The fountain follows distance, footsteps follow walking frames, and master volume is remembered.
+- Added water movement, a flag animation with stationary pole and intact symbols, and small canopy motion on four trees. Batched ground shadows and brief status messages keep the existing scene readable.
+- Verified opt-in loading, decoded output and headroom, volume, mute and unmute, distance attenuation, footsteps during click, key, and tap movement, and occasional birds. Simulated tab visibility and real page navigation stopped the mix. Revisiting the campus reused the saved volume without duplicate loops.
+- Verified the animated water, flag and fixed emblem pixels, stationary trunks and pole, and entrance halos. Reduced-motion and hidden-page guards held environmental effects still.
+- Chrome desktop and mobile emulation passed all four entrances and all 25 routes, collisions, walking and idle directions, camera tracking, position restoration, and a fresh session reset. The Home and portfolio files match the Phase 4 commit. The browser checks reported no app console or asset errors.
+- In 150-frame local walking samples, Phase 4 and Phase 5 both had a 16.7 ms median frame interval. The Phase 5 samples held that interval with sound enabled and disabled, with no frame above 30 ms. Audio assets total about 333 KiB and load only after opt-in.
+- Sounds are procedural, with source notes in [the audio guide](assets/audio/README.md). Physical phones, other browser engines, and speaker listening were outside this verification run.

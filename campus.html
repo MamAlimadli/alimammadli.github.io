@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Walk around ADA University and enter four buildings to explore the portfolio.">
   <title>Campus · Campus Portfolio</title>
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="./assets/css/campus.css">
   <script defer src="./assets/vendor/phaser-3.90.0.min.js"></script>
   <script type="module" src="./assets/js/game/main.js"></script>
@@ -33,13 +34,25 @@
       </div>
       <a id="enter-building" class="enter-control">Enter <kbd>E</kbd></a>
     </section>
-    <div class="campus-hud">
+    <div class="campus-hud" data-visible="true">
       <span class="location-mark" aria-hidden="true"></span>
-      <div>
-        <p class="campus-name">ADA University</p>
-        <p id="game-status" role="status">Preparing the campus…</p>
-      </div>
+      <p id="game-status" role="status">Preparing the campus…</p>
     </div>
+    <details class="sound-menu">
+      <summary class="hud-control">
+        <span class="sound-icon" aria-hidden="true"></span>
+        <span id="sound-status" aria-live="polite">Sound off</span>
+      </summary>
+      <div class="menu-panel sound-panel">
+        <button id="sound-toggle" class="hud-control" type="button">Enable sound</button>
+        <div class="volume-heading">
+          <label for="sound-volume">Master volume</label>
+          <output id="sound-volume-value" for="sound-volume">65%</output>
+        </div>
+        <input id="sound-volume" type="range" min="0" max="100" step="1" value="65">
+        <p id="sound-message" role="status" hidden></p>
+      </div>
+    </details>
   </main>
 </body>
 </html>

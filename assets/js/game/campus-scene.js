@@ -1,5 +1,6 @@
 import { campusMap, cameraConfig, playerConfig } from './map.js';
 import { paintCampusGround } from './campus-art.js';
+import { createCampusEffects } from './campus-effects.js';
 import { campusImages, spritesInDepthOrder } from './campus-assets.js';
 import { restoreCampusPosition, saveCampusPosition } from './campus-session.js';
 import { createTerrain } from './terrain.js';
@@ -18,7 +19,7 @@ function distance(from, to) {
   return Math.hypot(from.x - to.x, from.y - to.y);
 }
 
-export function createCampusScene(Phaser, ui) {
+export function createCampusScene(Phaser, ui, audio) {
   return class CampusScene extends Phaser.Scene {
     keys = new Set();
     activeBuilding = null;
@@ -31,7 +32,7 @@ export function createCampusScene(Phaser, ui) {
     }
 
     create() {
-      this.createEnvironment();
+      const scenery = this.createEnvironment();
       const terrain = createTerrain(campusMap, playerConfig.radius);
       this.findPath = createPathfinder(campusMap, terrain);
       const restored = restoreCampusPosition(terrain);
@@ -39,9 +40,15 @@ export function createCampusScene(Phaser, ui) {
       if (['down', 'up', 'left', 'right'].includes(restored?.direction)) this.player.direction = restored.direction;
 
       this.routeVisual = this.add.graphics().setDepth(-2);
-      this.createMarkers();
-      this.shadow = this.add.ellipse(this.player.x, this.player.y, 23, 9, 0x203a2a, 0.45);
+      const markers = this.createMarkers();
+      this.effects = createCampusEffects(this, campusMap, scenery, markers);
+      this.shadow = this.add.ellipse(this.player.x, this.player.y, 22, 7, 0x253a2a, 0.36);
       this.sprite = createPlayerSprite(this, playerConfig);
+      const footContact = (_, frame) => {
+        if (this.player.moving && (frame.index === 1 || frame.index === 3)) audio.footstep();
+      };
+      this.sprite.on(Phaser.Animations.Events.ANIMATION_START, footContact);
+      this.sprite.on(Phaser.Animations.Events.ANIMATION_UPDATE, footContact);
       this.syncPlayerView();
       this.configureCamera();
       this.configureControls();
@@ -59,10 +66,12 @@ export function createCampusScene(Phaser, ui) {
       paintCampusGround(ground.getContext(), campusMap, imageFor);
       ground.refresh();
       this.add.image(0, 0, 'campus-ground').setOrigin(0).setDepth(-3);
+      const scenery = [];
       for (const { texture, x, y, originX, scale } of spritesInDepthOrder(campusMap)) {
         if (!imageFor(texture)) continue;
-        this.add.image(x, y, texture).setOrigin(originX, 1).setScale(scale).setDepth(y);
+        scenery.push(this.add.image(x, y, texture).setOrigin(originX, 1).setScale(scale).setDepth(y));
       }
+      return scenery;
     }
 
     syncPlayerView() {
@@ -90,10 +99,14 @@ export function createCampusScene(Phaser, ui) {
     }
 
     createMarkers() {
-      for (const { entrance: { x, y } } of campusMap.buildings) {
+      return campusMap.buildings.map(building => {
+        const { x, y } = building.entrance;
+        const halo = this.add.ellipse(x, y, 34, 17, 0xf6dc92, 0.64)
+          .setStrokeStyle(1, 0xffecc2, 0.58).setDepth(-1.1).setAlpha(0.16);
         this.add.ellipse(x, y, 24, 12, 0x394b37, 0.75).setStrokeStyle(2, 0xffebae).setDepth(-1);
         this.add.rectangle(x, y, 4, 4, 0xffebae).setAngle(45).setDepth(-1);
-      }
+        return { building, halo, bounds: halo.getBounds() };
+      });
     }
 
     configureControls() {
@@ -180,7 +193,7 @@ export function createCampusScene(Phaser, ui) {
       this.routeVisual.strokeCircle(this.target.x, this.target.y, 10);
     }
 
-    update(_, delta) {
+    update(time, delta) {
       let inputX = 0;
       let inputY = 0;
       for (const key of this.keys) {
@@ -207,6 +220,8 @@ export function createCampusScene(Phaser, ui) {
       }
 
       this.syncPlayerView();
+      audio.update(this.player, time);
+      this.effects.update(time, this.cameras.main.worldView, this.activeBuilding);
       if (this.target) this.drawRoute();
     }
   };
