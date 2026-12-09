@@ -5,8 +5,8 @@ const assets = {
   footstep: 'effects/footstep.wav',
 };
 
-const levels = { wind: 0.12, fountain: 0.25, bird: 0.18, footstep: 0.15 };
-const fountainRange = 255;
+const levels = { wind: 0.03, fountain: 0.08, bird: 0.18, footstep: 0.15 };
+const fountainRange = 153;
 const fadeOutMs = 180;
 
 function approach(param, value, context, seconds = 0.05) {

@@ -29,11 +29,11 @@ function flagEffect(scene, sprite) {
   createFrames(scene, 'campus-flag-cloth', cloth.width, cloth.height + cloth.padding * 2, count, (context, frame) => {
     const phase = frame / count * Math.PI * 2;
     // Translate the crescent and star as a single span, leaving their pixels intact.
-    const emblem = Math.sin(phase) * 0.85;
+    const emblem = Math.sin(phase) * 0.65;
     for (let x = 0; x < cloth.width; x++) {
       let offset = emblem;
       if (x < 16) offset *= x / 16;
-      if (x > 35) offset += Math.sin(phase * 2) * 2 * (x - 35) / 12;
+      if (x > 35) offset += Math.sin(phase * 2) * 1.15 * (x - 35) / 12;
       context.drawImage(image, cloth.x + x, cloth.y, 1, cloth.height, x, cloth.padding + Math.round(offset), 1, cloth.height);
     }
   });
@@ -45,7 +45,7 @@ function flagEffect(scene, sprite) {
 
   return {
     bounds: fabric.getBounds(),
-    animate: time => fabric.setFrame(Math.floor(time / 115) % count),
+    animate: time => fabric.setFrame(Math.floor(time / 245) % count),
     still: () => fabric.setFrame(0),
   };
 }
@@ -58,8 +58,10 @@ function treeEffect(scene, sprite) {
 
   createFrames(scene, key, image.width + 4, image.height, count, (context, frame) => {
     const phase = frame / count * Math.PI * 2;
+    // Resample only the canopy so the smaller sway stays below one pixel.
+    context.imageSmoothingEnabled = true;
     for (let y = 0; y < taper; y++) {
-      const sway = Math.round(Math.sin(phase) * 1.6 * (1 - y / taper));
+      const sway = Math.sin(phase) * 0.32 * (1 - y / taper);
       context.drawImage(image, 0, y, image.width, 1, 2 + sway, y, image.width, 1);
     }
     context.drawImage(image, 0, taper, image.width, image.height - taper, 2, taper, image.width, image.height - taper);
