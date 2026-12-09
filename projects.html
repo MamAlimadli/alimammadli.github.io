@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projects section of the campus portfolio.">
-  <title>Projects · Campus Portfolio</title>
+  <meta name="description" content="Three SITE 1101 projects by Ali Mammadli and Team 42, with interactive demonstrations.">
+  <title>Projects · Ali Mammadli</title>
   <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/portfolio.css">
+  <link rel="stylesheet" href="./assets/css/labs.css">
+  <script type="module" src="./assets/js/projects/index.js"></script>
   <script type="module" src="./assets/js/site.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap" data-site-header>
-    <a class="brand" href="./index.html">
-      <span class="brand-mark" aria-hidden="true" data-profile-initials>YN</span>
-      <span>Portfolio</span>
-    </a>
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true" data-profile-initials>AM</span><span data-profile-name>Ali Mammadli</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
     </button>
@@ -32,24 +32,192 @@
     <header class="section-heading reveal">
       <p class="site-kicker">Building A</p>
       <h1>Projects</h1>
+      <p class="page-intro">SITE 1101 — Principles of Information Systems</p>
     </header>
-    <div class="project-grid reveal">
-      <article class="content-card project-card">
-        <div class="project-preview" aria-hidden="true">
-          <span class="project-window"><span></span><span></span><span></span></span>
+    <nav class="project-index" aria-label="Jump to a project">
+      <a href="#project-1"><span>01</span><strong>Logic Gates</strong><span class="button-arrow" aria-hidden="true">→</span></a>
+      <a href="#project-2"><span>02</span><strong>Hour of Code</strong><span class="button-arrow" aria-hidden="true">→</span></a>
+      <a href="#project-3"><span>03</span><strong>Robotics</strong><span class="button-arrow" aria-hidden="true">→</span></a>
+    </nav>
+    <article class="project-section" id="project-1" aria-labelledby="project-title-1">
+      <header class="project-heading"><span class="project-number" aria-label="Project 1">01</span><div><h2 id="project-title-1">Logic Gates — From Theory to Practice</h2><p class="project-facts">2026 · Team 42 · 4 members</p></div></header>
+
+      <div class="project-overview">
+        <div class="project-writeup">
+          <h3>Overview</h3>
+          <p>The objective of this project was to understand the fundamental principles of digital logic by constructing four different logic gates: AND, OR, NOT and NOR.</p>
+          <p>Our team applied theoretical knowledge to practical electronic circuits using breadboards, transistors, resistors, LEDs, push buttons and jumper wires.</p>
+          <h3>My contribution</h3>
+          <p>I was responsible for constructing the NOT gate and editing the project video.</p>
+          <h3>Results</h3>
+          <p>Our team successfully constructed all four logic gates. Through this project, I developed a better understanding of digital electronics, Boolean logic, circuit construction and teamwork.</p>
+          <h3>Technologies and skills</h3>
+          <ul class="tag-list"><li>Breadboards</li><li>Transistors</li><li>Resistors</li><li>LEDs</li><li>Push buttons</li><li>Jumper wires</li><li>Boolean logic</li><li>Video editing</li></ul>
         </div>
-        <div class="project-copy">
-          <h2>Project title</h2>
-          <p>Project descriptions and links will go here.</p>
+        <section class="project-media" aria-labelledby="gallery-title-1">
+          <h3 id="gallery-title-1">Project photographs</h3>
+          <div class="project-gallery" data-gallery aria-label="Project 1 photographs">
+            <a href="./assets/images/projects/project-1/circuit.webp" data-photo>
+              <img src="./assets/images/projects/project-1/circuit.webp" width="1250" height="938" loading="lazy" decoding="async" alt="Breadboard circuit layout showing logic inputs and components">
+              <span data-caption>Logic circuit layout</span>
+            </a>
+            <a href="./assets/images/projects/project-1/design.webp" data-photo>
+              <img src="./assets/images/projects/project-1/design.webp" width="885" height="1180" loading="lazy" decoding="async" alt="Assembled breadboard with wires and electronic components">
+              <span data-caption>Breadboard assembly</span>
+            </a>
+          </div>
+          <p class="gallery-note">The team photograph is pending publication permission.</p>
+        </section>
+      </div>
+      <section class="lab" id="logic-lab" data-logic-lab aria-labelledby="logic-title">
+        <header class="lab-heading"><h3 id="logic-title">Logic Gate Lab</h3><p>Educational demonstration. Change the inputs and see how the gate evaluates them.</p></header>
+        <p data-lab-fallback>Enable JavaScript to use the Logic Gate Lab.</p>
+        <div class="lab-grid" data-lab-content hidden>
+          <div class="lab-workspace">
+            <form class="lab-controls" data-controls>
+              <label for="gate-type">Logic gate<select id="gate-type" name="gate"><option value="AND">AND</option><option value="OR">OR</option><option value="NOT">NOT</option><option value="NOR">NOR</option></select></label>
+              <div class="binary-controls">
+                <label class="binary-input"><input type="checkbox" name="a"><span>Input A</span><span data-bit="a" aria-hidden="true">0</span></label>
+                <label class="binary-input" data-input-b><input type="checkbox" name="b"><span>Input B</span><span data-bit="b" aria-hidden="true">0</span></label>
+                <button type="reset" class="lab-button">Reset</button>
+              </div>
+            </form>
+            <svg class="logic-diagram" viewBox="0 0 300 160" aria-hidden="true">
+              <g class="logic-wire"><path data-wire="a" d="M44 61H130"/><path data-wire="b" d="M44 99H130"/><path data-wire="out" d="M181 80H250"/></g>
+              <path class="signal-path" data-signal="a" d="M44 61H130"/><path class="signal-path" data-signal="b" d="M44 99H130"/><path class="signal-path" data-signal="out" d="M181 80H250"/>
+              <path class="gate-shape" data-symbol d="M122 42H153A38 38 0 0 1 153 118H122Z"/>
+              <circle class="gate-shape" data-inverter cx="0" cy="80" r="5" hidden/>
+              <circle class="logic-led" data-led cx="258" cy="80" r="9"/>
+              <text x="31" y="61" data-label-a>A</text><text x="31" y="99" data-label-b>B</text><text x="264" y="105">Y</text>
+            </svg>
+            <p class="logic-result" role="status"><span data-expression></span><strong data-result></strong></p>
+          </div>
+          <div class="truth-card"><table><caption>Truth table</caption><thead data-truth-head></thead><tbody data-truth-body></tbody></table></div>
         </div>
-      </article>
-    </div>
-    <div class="section-actions">
-      <a class="button button--secondary" href="./campus.html">Back to campus</a>
-    </div>
+      </section>
+    </article>
+    <article class="project-section" id="project-2" aria-labelledby="project-title-2">
+      <header class="project-heading"><span class="project-number" aria-label="Project 2">02</span><div><h2 id="project-title-2">Hour of Code — Inspiring Future Programmers</h2><p class="project-facts">December 4, 2026 · Team 42</p><p class="project-location">Secondary School No. 171 named after Zaur Mammadov</p></div></header>
+      <dl class="project-stats"><div><dt>students</dt><dd>28</dd></div><div><dt>minutes</dt><dd>60</dd></div><div><dt>team members</dt><dd>4</dd></div></dl>
+      <div class="project-overview">
+        <div class="project-writeup">
+          <h3>Overview</h3>
+          <p>As part of the Hour of Code initiative, our team visited Secondary School No. 171 to introduce pupils to programming and computational thinking.</p>
+          <p>We began with a presentation about ADA University before introducing the students to BUG Arena, an interactive Scratch-based programming activity.</p>
+          <p>Throughout the session, we explained how code works and helped students understand fundamental programming concepts.</p>
+          <h3>My contribution</h3>
+          <p>I was responsible for teaching programming concepts, explaining how code works and editing the project video.</p>
+          <h3>Results</h3>
+          <p>Our team successfully conducted a 60-minute educational session for 28 students. The pupils gained an introductory understanding of programming and how computer programs work through interactive activities. The students received certificates of completion and responded positively to the session.</p>
+          <h3>Technologies and skills</h3>
+          <ul class="tag-list"><li>Scratch</li><li>BUG Arena</li><li>Visual programming</li><li>Computational thinking</li><li>Teaching</li><li>Teamwork</li><li>Video editing</li></ul>
+        </div>
+        <section class="project-media" aria-labelledby="gallery-title-2">
+          <h3 id="gallery-title-2">Project photographs</h3>
+          <div class="project-gallery" data-gallery aria-label="Project 2 photographs">
+            <a href="./assets/images/projects/project-2/classroom.webp" data-photo>
+              <img src="./assets/images/projects/project-2/classroom.webp" width="1200" height="772" loading="lazy" decoding="async" alt="Classroom participants at the Hour of Code session with faces and certificates blurred">
+              <span data-caption>Hour of Code classroom</span>
+            </a>
+            <a href="./assets/images/projects/project-2/certificates.webp" data-photo>
+              <img src="./assets/images/projects/project-2/certificates.webp" width="1200" height="698" loading="lazy" decoding="async" alt="Pupils holding completion certificates with faces and identifying details blurred">
+              <span data-caption>Completion certificates</span>
+            </a>
+          </div>
+          <p class="gallery-note">Classroom photographs are anonymized. The posed team photograph is pending publication permission.</p>
+        </section>
+      </div>
+      <section class="lab" id="bug-lab" data-bug-lab aria-labelledby="bug-title">
+        <header class="lab-heading"><h3 id="bug-title">Mini BUG Arena</h3><p>An original educational puzzle inspired by Hour of Code. Build a program that takes the bug to the star.</p></header>
+        <p data-lab-fallback>Enable JavaScript to use Mini BUG Arena.</p>
+        <div class="lab-grid bug-layout" data-lab-content hidden>
+          <div class="lab-workspace bug-workspace">
+            <label class="level-select" for="bug-level">Puzzle level<select id="bug-level"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option></select></label>
+            <div class="bug-board" data-board role="img"></div>
+            <p class="board-legend"><span><i class="legend-path"></i>Path</span><span><i class="legend-wall"></i>Obstacle</span><span><i class="legend-star"></i>Star</span></p>
+          </div>
+          <div class="command-panel">
+            <h4>Program blocks</h4>
+            <div class="command-controls">
+              <button type="button" class="lab-button block-up" data-command="Up"><span aria-hidden="true">↑</span> Up</button>
+              <button type="button" class="lab-button block-down" data-command="Down"><span aria-hidden="true">↓</span> Down</button>
+              <button type="button" class="lab-button block-left" data-command="Left"><span aria-hidden="true">←</span> Left</button>
+              <button type="button" class="lab-button block-right" data-command="Right"><span aria-hidden="true">→</span> Right</button>
+            </div>
+            <h4>Command sequence</h4>
+            <p class="sequence-empty" data-empty>Add directions to build your program.</p>
+            <ol data-sequence class="command-sequence" aria-label="Command sequence"></ol>
+            <div class="lab-actions">
+              <button class="lab-button primary-lab" type="button" data-run>Run Program</button>
+              <button class="lab-button" type="button" data-undo>Undo</button>
+              <button class="lab-button" type="button" data-clear>Clear</button>
+              <button class="lab-button" type="button" data-reset>Reset</button>
+            </div>
+            <p class="lab-status" data-status role="status"></p>
+          </div>
+        </div>
+      </section>
+    </article>
+    <article class="project-section" id="project-3" aria-labelledby="project-title-3">
+      <header class="project-heading"><span class="project-number" aria-label="Project 3">03</span><div><h2 id="project-title-3">Robotics — Autonomous Robot Navigation</h2><p class="project-facts">November 20, 2026 · 13:45–16:00 · Team 42</p></div></header>
+      <dl class="project-stats"><div><dt>laboratory minutes</dt><dd>120</dd></div><div><dt>team members</dt><dd>4</dd></div><div><dt>navigation task</dt><dd>Completed</dd></div></dl>
+      <div class="project-overview">
+        <div class="project-writeup">
+          <h3>Overview</h3>
+          <p>The objective of this project was to program a robot capable of autonomously navigating a rectangular track.</p>
+          <p>Our team worked with robotic hardware, sensors and motors to develop a program that controlled the robot’s movement and navigation.</p>
+          <h3>My contribution</h3>
+          <p>I contributed to writing the robot’s control code and edited the project video to document our development process and demonstrate the robot’s performance.</p>
+          <h3>Results</h3>
+          <p>Our team successfully completed the assigned task, and the robot navigated the entire rectangular track. This project strengthened my understanding of robotics, programming, hardware integration and collaborative problem-solving.</p>
+          <dl class="lab-times"><div><dt>Second Lab</dt><dd>13:45–14:45</dd></div><div><dt>Third Lab</dt><dd>15:00–16:00</dd></div></dl>
+          <h3>Technologies and skills</h3>
+          <ul class="tag-list"><li>LEGO MINDSTORMS EV3</li><li>Microsoft MakeCode</li><li>JavaScript</li><li>Sensors</li><li>Motors</li><li>Robotics programming</li><li>Video editing</li></ul>
+        </div>
+        <section class="project-media" aria-labelledby="gallery-title-3">
+          <h3 id="gallery-title-3">Project photographs</h3>
+          <div class="project-gallery" data-gallery aria-label="Project 3 photographs">
+            <a href="./assets/images/projects/project-3/track.webp" data-photo>
+              <img src="./assets/images/projects/project-3/track.webp" width="575" height="1040" loading="lazy" decoding="async" alt="Rectangular navigation track marked on the laboratory floor">
+              <span data-caption>Rectangular navigation track</span>
+            </a>
+            <a href="./assets/images/projects/project-3/robot.webp" data-photo>
+              <img src="./assets/images/projects/project-3/robot.webp" width="688" height="741" loading="lazy" decoding="async" alt="LEGO EV3 controller and wheeled robot on the laboratory bench">
+              <span data-caption>EV3 robot assembly</span>
+            </a>
+          </div>
+        </section>
+      </div>
+      <section class="lab" id="robot-lab" data-robot-lab aria-labelledby="robot-title">
+        <header class="lab-heading"><h3 id="robot-title">Robot Navigation Lab</h3><p>An illustrative simulation of the rectangular route. The original team program ran on the EV3 hardware.</p></header>
+        <p data-lab-fallback>Enable JavaScript to use the Robot Navigation Lab.</p>
+        <div class="lab-grid robot-layout" data-lab-content hidden>
+          <figure class="robot-field" data-field aria-label="EV3-inspired robot on a rectangular track">
+            <svg viewBox="0 0 600 330" preserveAspectRatio="none" aria-hidden="true">
+              <path class="track-edge" d="M130 68H470A42 42 0 0 1 512 110V222A42 42 0 0 1 470 264H130A42 42 0 0 1 88 222V110A42 42 0 0 1 130 68Z"/>
+              <path class="track-bed" d="M130 68H470A42 42 0 0 1 512 110V222A42 42 0 0 1 470 264H130A42 42 0 0 1 88 222V110A42 42 0 0 1 130 68Z"/>
+              <path class="track-line" data-route d="M130 68H470A42 42 0 0 1 512 110V222A42 42 0 0 1 470 264H130A42 42 0 0 1 88 222V110A42 42 0 0 1 130 68Z"/>
+              <path class="start-line" d="M130 48V88"/>
+              <text x="300" y="157">RECTANGULAR TRACK</text><text x="300" y="184">EV3 navigation simulation</text>
+            </svg>
+            <div class="robot-model" data-robot aria-hidden="true">
+              <span class="robot-wheel"></span><span class="robot-wheel"></span><span class="robot-body"><i></i></span><span class="robot-sensor"></span>
+            </div>
+          </figure>
+          <div class="robot-panel">
+            <div class="lab-actions"><button class="lab-button primary-lab" type="button" data-drive>Start</button><button class="lab-button" type="button" data-reset>Reset</button></div>
+            <label class="robot-speed" for="robot-speed">Simulation speed <output data-speed-value for="robot-speed">1×</output></label>
+            <input type="range" id="robot-speed" min="0.5" max="2" step="0.25" value="1">
+            <dl class="robot-readouts"><div><dt>Laps</dt><dd data-laps>0</dd></div><div><dt>Left motor</dt><dd data-left>Stopped</dd></div><div><dt>Right motor</dt><dd data-right>Stopped</dd></div><div><dt>Illustrative sensor</dt><dd data-sensor>Ready</dd></div></dl>
+            <p class="lab-status" data-status role="status">Ready at the start line.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+    <div class="section-actions"><a class="button button--secondary" href="./campus.html">Back to campus</a></div>
   </main>
   <footer class="site-footer wrap">
-    <span>ADA University Campus Portfolio</span>
+    <span>Ali Mammadli · ADA University</span>
     <a class="footer-link" href="https://github.com/MamAlimadli/alimammadli.github.io-" data-repository-url>GitHub repository<span class="external-icon" aria-hidden="true">↗</span></a>
   </footer>
 </body>
