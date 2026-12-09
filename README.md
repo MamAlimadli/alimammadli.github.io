@@ -33,7 +33,7 @@ The fountain and pool have small pixel-art water effects. The flag, selected can
 
 ## Customize
 
-- Set the display name, initials, contact links, and repository URL in `assets/js/site-config.js`. Approved contact links use `{ label, href }`. Instagram and email remain `null` until publication is approved. The HTML holds the personal writeups, photo paths, fallback navigation, and the public GitHub link.
+- Set the display name, initials, contact links, and repository URL in `assets/js/site-config.js`. GitHub, Instagram, and email links use `{ label, href }`. Update the corresponding fallback links in `contact.html` for visitors browsing without JavaScript. The HTML also holds the personal writeups and photo paths.
 - Set the campus dimensions, spawn, walkable areas, building anchors, door coordinates, and entrance radii in `assets/js/game/map.js`. Coordinates are world pixels measured from the top-left. Rectangles use top-left `x/y` and `width/height`, ellipses use center `x/y` and `rx/ry`, and polygon obstacles use ordered `[x, y]` points around the ground footprint.
 - Place trees and other props in `assets/js/game/campus-layout.js`. Keep visual scale and collision-base dimensions independent. The asset paths, source crops, dimensions, and anchors are documented in [the campus artwork guide](assets/images/campus/README.md).
 - `campus-art.js` draws the base terrain, pavement, landscaping beds, road, and shadows into one cached Phaser texture. Buildings and props are separate images. Their ground anchors set depth so the character can pass behind or in front of the artwork. The Home preview uses a browser capture of the running game at `assets/images/campus/preview.webp`.
@@ -63,4 +63,4 @@ The fountain and pool have small pixel-art water effects. The flag, selected can
 
 ## Before Phase 7
 
-Review the anonymized site photographs and the withheld images in the [asset record](assets/images/phase-6.md). Approve any additional photographs, attribution, and contact details before enabling them. Project videos can be added when their real URLs are supplied. Confirm the public repository and GitHub Pages path during release verification.
+Review the site photographs and current permissions in the [asset record](assets/images/phase-6.md). The Project 1 team photo still needs its own approval. Project videos can be added when their URLs are supplied. Confirm the public repository and GitHub Pages path during release verification.
