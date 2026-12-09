@@ -55,7 +55,7 @@ export class CampusAudio {
 
   load() {
     this.loading ??= Promise.all(Object.entries(assets).map(async ([key, file]) => {
-      const url = new URL(`../../audio/${file}`, import.meta.url);
+      const url = new URL(`../../../audio/${file}`, import.meta.url);
       const response = await fetch(url);
       if (!response.ok) throw new Error('Campus audio could not load');
       return [key, await this.context.decodeAudioData(await response.arrayBuffer())];

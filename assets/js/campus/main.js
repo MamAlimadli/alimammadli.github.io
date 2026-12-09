@@ -1,7 +1,7 @@
-import { campusMap } from './map.js';
+import { campusMap } from './world/map.js';
 import { createCampusScene } from './campus-scene.js';
-import { CampusAudio } from './campus-audio.js';
-import { bindSoundControls } from './campus-sound-controls.js';
+import { CampusAudio } from './audio/campus-audio.js';
+import { bindSoundControls } from './audio/campus-sound-controls.js';
 
 const gameArea = document.querySelector('#campus-game');
 const status = document.querySelector('#game-status');

@@ -1,10 +1,10 @@
 # Campus artwork
 
-The runtime loads 26 WebP files listed in `assets/js/game/campus-assets.js`. The original images remain in `references/`. Five local references are available. The complete campus composition shown in the conversation guided the layout while a standalone `campus-map.png` is still pending.
+The runtime loads 26 WebP files listed in `assets/js/campus/world/campus-assets.js`. The original images are in [the campus reference folder](../../../_references/campus/). Five local references are available. The complete campus composition shown in the conversation guided the layout while a standalone `campus-map.png` is still pending.
 
 ## Buildings
 
-Each image has transparent space around the silhouette. The world anchor is the lower-left corner of the cropped image. The visible doorway, approach point, and ground-level obstacle polygon are set independently in `assets/js/game/map.js`.
+Each image has transparent space around the silhouette. The world anchor is the lower-left corner of the cropped image. The visible doorway, approach point, and ground-level obstacle polygon are set independently in `assets/js/campus/world/map.js`.
 
 | Runtime file | Dimensions | World anchor | Source and usage |
 | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ The terrain sheet uses irregular spacing. These source rectangles were measured 
 
 The objects were cropped and keyed from the terrain reference. The flag was drawn separately using three equal stripes and the white crescent and eight-pointed star. [Azerbaijan’s official flag description](https://president.az/en/pages/view/azerbaijan/symbols/)
 
-Props use a bottom-center anchor by default. The flag uses the bottom of its pole, four pixels from the left. Place and scale objects in `assets/js/game/campus-layout.js`. The base dimensions in that module define collision independently of the visible canopy, shade, or umbrella.
+Props use a bottom-center anchor by default. The flag uses the bottom of its pole, four pixels from the left. Place and scale objects in `assets/js/campus/world/campus-layout.js`. The base dimensions in that module define collision independently of the visible canopy, shade, or umbrella.
 
 | Sprites | Dimensions in the same order | Use |
 | --- | --- | --- |

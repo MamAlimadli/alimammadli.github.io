@@ -1,12 +1,12 @@
-import { campusMap, cameraConfig, playerConfig } from './map.js';
-import { paintCampusGround } from './campus-art.js';
-import { createCampusEffects } from './campus-effects.js';
-import { campusImages, spritesInDepthOrder } from './campus-assets.js';
+import { campusMap, cameraConfig, playerConfig } from './world/map.js';
+import { paintCampusGround } from './world/campus-art.js';
+import { createCampusEffects } from './world/campus-effects.js';
+import { campusImages, spritesInDepthOrder } from './world/campus-assets.js';
 import { restoreCampusPosition, saveCampusPosition } from './campus-session.js';
-import { createTerrain } from './terrain.js';
-import { createPathfinder } from './pathfinder.js';
-import { Player } from './player.js';
-import { preloadPlayerSprite, createPlayerSprite, updatePlayerSprite } from './player-art.js';
+import { createTerrain } from './world/terrain.js';
+import { createPathfinder } from './world/pathfinder.js';
+import { Player } from './player/player.js';
+import { preloadPlayerSprite, createPlayerSprite, updatePlayerSprite } from './player/player-art.js';
 import { preloadNpcSprites } from './npcs/art.js';
 import { createNpcController } from './npcs/controller.js';
 

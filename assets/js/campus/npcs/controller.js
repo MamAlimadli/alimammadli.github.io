@@ -1,5 +1,5 @@
-import { playerConfig } from '../map.js';
-import { Player } from '../player.js';
+import { playerConfig } from '../world/map.js';
+import { Player } from '../player/player.js';
 import { npcConfigs, guardDistance, professorDistance } from './config.js';
 import { prepareNpcRoute } from './routes.js';
 import { createNpcSprite, poseNpc } from './art.js';

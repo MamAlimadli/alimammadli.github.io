@@ -1,6 +1,6 @@
 # ADA University Interactive Portfolio
 
-A static portfolio with a full-screen Phaser 3 campus. Visitors can walk to the four buildings or use the Portfolio menu to open pages directly.
+Ali Mammadli’s personal website for the SITE 1101 Principles of Information Systems Individual Project at ADA University. It combines a photo-led homepage, biography, three academic projects, contact links, and personal interests with a playable campus. Visitors can walk to the four buildings or open the pages directly.
 
 | Campus building | Portfolio page |
 | --- | --- |
@@ -17,13 +17,46 @@ Start a static server from the repository root and open [localhost:8000](http://
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-The project uses browser-native ES modules and has no build step. [Phaser 3.90.0](https://www.phaser.io/download/release/v3.90.0) is pinned and served from `assets/vendor/` with its MIT license. For GitHub Pages, select the repository root on your publishing branch as the source. Page and asset URLs are relative so the site works under a repository subdirectory.
+The site uses HTML, CSS, browser-native JavaScript modules, and Web Audio, with no build step. The campus uses Phaser 3.90.0, served locally with its [MIT license](assets/vendor/phaser-LICENSE.txt).
+
+## Repository structure
+
+```text
+index.html, about.html, projects.html, contact.html, interests.html, campus.html
+favicon.ico
+assets/
+  css/                   Shared site, homepage, campus, portfolio, and lab styles
+  js/
+    ui/                  Site navigation and configuration, Home preview, project gallery
+    campus/              Game entry point, scene, and position restoration
+      world/             Map, art, scenery, collision, and pathfinding
+      player/            Player movement and animation
+      npcs/              NPC routes, movement, animation, and guard dialogue
+      audio/             Soundscape and sound controls
+    projects/            Logic Gate, Mini BUG Arena, and Robot Navigation labs
+  images/
+    profile/             Transparent homepage portrait
+    home/                Homepage library photograph
+    campus/              Buildings, terrain, scenery, and campus preview
+    characters/         Player and NPC runtime sprite sheets
+    projects/           Photographs grouped by assignment
+    interests/          Personal Interests images
+  audio/                 Ambient samples and footsteps
+  fonts/                 Local Inter and Playfair Display files and licenses
+  vendor/                Phaser and its license
+_references/             Artwork sources and unused character portrait
+README.md, PROGRESS.md, .gitignore
+```
+
+## GitHub Pages
+
+For branch-based hosting, use **Settings → Pages** and select **Deploy from a branch**. Choose the publishing branch and **/(root)**, where `index.html` lives. Relative page links, styles, imports, and asset URLs support both site-root and repository-subdirectory hosting. Keep private originals and assignment exports outside the public repository. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Play
 
 Click or tap a path to walk. Select a door or its ground marker to go to the entrance. The Portfolio menu has direct page links and **Walk** buttons. The arrow keys and WASD move the player when the play area is active.
 
-At a doorway, use the contextual **Enter** button or press **E** or **Enter**. **Back to campus** restores the position saved in the current browser tab. **Start Exploring** from Home begins at the main entrance. The campus preview and navigation links resume the saved position.
+At a doorway, use the contextual **Enter** button or press **E** or **Enter**. **Back to campus** restores the position saved in the current browser tab. **Start Exploring** from Home begins at the main entrance. The campus preview and campus navigation links resume the saved position. Approach the security guard near the main gate and press **E** or tap **Talk**. Repeat the action or walk away to close the greeting.
 
 ## Campus ambience
 
@@ -33,27 +66,27 @@ The fountain and pool have small pixel-art water effects. The flag, selected can
 
 ## Customize
 
-- Set the display name, initials, contact links, and repository URL in `assets/js/site-config.js`. GitHub, Instagram, and email links use `{ label, href }`. Update the corresponding fallback links in `contact.html` for visitors browsing without JavaScript. The HTML also holds the personal writeups and photo paths.
-- Set the campus dimensions, spawn, walkable areas, building anchors, door coordinates, and entrance radii in `assets/js/game/map.js`. Coordinates are world pixels measured from the top-left. Rectangles use top-left `x/y` and `width/height`, ellipses use center `x/y` and `rx/ry`, and polygon obstacles use ordered `[x, y]` points around the ground footprint.
-- Place trees and other props in `assets/js/game/campus-layout.js`. Keep visual scale and collision-base dimensions independent. The asset paths, source crops, dimensions, and anchors are documented in [the campus artwork guide](assets/images/campus/README.md).
+- Set the display name, initials, contact links, and repository URL in `assets/js/ui/site-config.js`. GitHub, Instagram, and email links use `{ label, href }`. Update the corresponding fallback links in `contact.html` for visitors browsing without JavaScript. The HTML also holds the personal writeups and photo paths.
+- Set the campus dimensions, spawn, walkable areas, building anchors, door coordinates, and entrance radii in `assets/js/campus/world/map.js`. Coordinates are world pixels measured from the top-left. Rectangles use top-left `x/y` and `width/height`, ellipses use center `x/y` and `rx/ry`, and polygon obstacles use ordered `[x, y]` points around the ground footprint.
+- Place trees and other props in `assets/js/campus/world/campus-layout.js`. Keep visual scale and collision-base dimensions independent. The asset paths, source crops, dimensions, and anchors are documented in [the campus artwork guide](assets/images/campus/README.md).
 - `campus-art.js` draws the base terrain, pavement, landscaping beds, road, and shadows into one cached Phaser texture. Buildings and props are separate images. Their ground anchors set depth so the character can pass behind or in front of the artwork. The Home preview uses a browser capture of the running game at `assets/images/campus/preview.webp`.
 - `terrain.js` checks world bounds and player clearance. If a path is too narrow for the grid, adjust the walkable bounds or lower `gridSize` in `map.js`. `pathfinder.js` uses the grid to find and shorten routes. The player controller in `player.js` handles movement independently of the character artwork.
 
 ## Character artwork
 
-- `assets/images/character/character-reference.png` is the original source. `character-sprites.png` contains only the sixteen extracted gameplay poses. `character-portrait.png` is a separate transparent pixel-art crop at 596 × 717. Home uses the prepared project copy of the supplied personal photograph.
-- The runtime sheet uses 64 × 112 pixel cells. Rows run down, right, up, and left. Each cell shares the same ground anchor at `(32, 108)`. The sprite renderer in `assets/js/game/player-art.js` plays each walking row at 7 FPS and uses the closest standing pose for each idle direction.
+- The player and NPC sources and the unused pixel-art portrait are in `_references/characters/`. The playable sprite sheet is `assets/images/characters/player/character-sprites.png`. The NPC atlas is `assets/images/characters/npcs/npc-sprites.png`. Home uses the supplied personal photograph from `assets/images/profile/`.
+- The runtime sheet uses 64 × 112 pixel cells. Rows run down, right, up, and left. Each cell shares the same ground anchor at `(32, 108)`. The sprite renderer in `assets/js/campus/player/player-art.js` plays each walking row at 7 FPS and uses the closest standing pose for each idle direction.
 - Color masking removed the paper background. Traced masks separated the shoes from the painted shadows. The reference supplies walking poses, so some idle stances keep a slight stride. The campus renders a separate ground shadow.
-- In `assets/js/game/map.js`, `playerConfig.width` and `height` control visual size. `radius` controls collision clearance.
+- In `assets/js/campus/world/map.js`, `playerConfig.width` and `height` control visual size. `radius` controls collision clearance.
 
 ## Portfolio interface
 
 - `assets/css/site.css` contains the shared dark palette, typography, buttons, cards, responsive navigation, and form-field styles. The campus page loads its own stylesheet.
-- Home uses the existing right-facing sprite row for a short CSS animation. Reduced-motion preferences disable the sprite loop, glow, reveals, and hover motion.
+- Home loads `assets/css/home.css` after the shared stylesheet for its burgundy and navy theme. The campus preview uses the player sheet’s right-facing row for a short animation. Reduced-motion preferences disable the preview animation and homepage entrance effects.
 
 ## Phase 6 portfolio and labs
 
-- Home uses the transparent photo in `assets/images/profile/`. About Me includes the education timeline, skills, languages, achievements, and volunteering. The interests page uses a responsive bento layout with photos from `assets/images/interests/` and original icons.
+- Home uses the transparent photo in `assets/images/profile/`. About Me includes the education timeline, skills, languages, achievements, and volunteering. The interests page uses a responsive bento layout with images from `assets/images/interests/`.
 - [Projects](projects.html) contains the three Team 42 writeups for SITE 1101. Open any project photo for the lightbox. Left and Right switch photos, and Escape closes the lightbox and restores focus. The optimized project photos are in `assets/images/projects/`.
 - [Logic Gate Lab](projects.html#logic-lab) lets visitors select a gate and toggle its inputs. The circuit, output LED, expression, and selected truth-table row update together.
 - [Mini BUG Arena](projects.html#bug-lab) runs a sequence of direction blocks in either of two original levels. Use Undo or Clear to edit the sequence and Reset to restart.
@@ -61,6 +94,8 @@ The fountain and pool have small pixel-art water effects. The flag, selected can
 
 [Phase 6 verification results](PROGRESS.md#personal-portfolio-and-project-labs--phase-6) cover the portfolio pages, labs, and campus regression checks.
 
-## Before Phase 7
+## Asset credits and assignment submission
 
-Review the site photographs and current permissions in the [asset record](assets/images/phase-6.md). The Project 1 team photo still needs its own approval. Project videos can be added when their URLs are supplied. Confirm the public repository and GitHub Pages path during release verification.
+- The homepage uses the ADA University Library photograph under CC BY 3.0. The repository includes the OFL licenses for Inter and Playfair Display. [Library photograph](https://commons.wikimedia.org/wiki/File:ADA_University_Library_building.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [Photo credits and permissions](assets/images/phase-6.md)
+- The campus source artwork is kept in `_references/`. The playable site loads the optimized assets under `assets/images/`. [Campus artwork guide](assets/images/campus/README.md)
+- The assignment’s complete AI conversation is a separate submission item. Export the original conversation as Markdown and submit it privately. The Project 1 team photo still requires its own approval, and project video URLs have yet to be supplied.

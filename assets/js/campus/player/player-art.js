@@ -16,7 +16,7 @@ function idleFrame(direction) {
 }
 
 export function preloadPlayerSprite(loader) {
-  const url = new URL('../../images/character/character-sprites.png', import.meta.url);
+  const url = new URL('../../../images/characters/player/character-sprites.png', import.meta.url);
   loader.spritesheet(key, url.href, { frameWidth, frameHeight });
 }
 

@@ -242,7 +242,7 @@ h1 { overflow-wrap: anywhere; letter-spacing: -.062em; }
   justify-self: center;
   width: 32px;
   height: 56px;
-  background: url("../images/character/character-sprites.png") 0 -56px / 128px 224px no-repeat;
+  background: url("../images/characters/player/character-sprites.png") 0 -56px / 128px 224px no-repeat;
   image-rendering: pixelated;
   animation: preview-walk .572s steps(4, end) .55s 7;
 }

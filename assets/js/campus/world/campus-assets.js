@@ -10,7 +10,7 @@ const files = {
 export const campusImages = Object.entries(files).flatMap(([folder, names]) =>
   names.map(key => ({
     key,
-    url: new URL(`../../images/campus/${folder}/${key}.webp`, import.meta.url).href,
+    url: new URL(`../../../images/campus/${folder}/${key}.webp`, import.meta.url).href,
   }))
 );
 

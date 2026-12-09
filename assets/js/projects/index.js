@@ -1,4 +1,4 @@
-import { initGallery } from './gallery.js';
+import { initGallery } from '../ui/project-gallery.js';
 import { initLogicLab } from './logic-gates.js';
 import { initBugArena } from './bug-arena.js';
 import { initRobotLab } from './robot-lab.js';

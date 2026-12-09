@@ -1,0 +1,25 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local test and image-processing output
+/.local/
+/test-results/
+/playwright-report/
+/screenshots/
+__pycache__/
+*.pyc
+/_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# Local configuration and private assignment exports
+.env
+.env.*
+/submission/
+/ai-conversation*.md
+/chat-export*.md
