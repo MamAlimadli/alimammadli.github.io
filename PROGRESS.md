@@ -19,3 +19,12 @@
 
 - The five available source files are preserved. The chat illustration informed the layout. A standalone `campus-map.png` is still missing.
 - Some landscaping remains painted into the traced facades. The Library and other buildings are approximations of the real campus. The [artwork guide](assets/images/campus/README.md) records the crops, anchors, and Building C generation prompt for future refinement.
+
+## Personalized character · Phase 3
+
+- Replaced the temporary artwork with sixteen transparent poses extracted from the reference. The portrait is preserved separately for a later Home update.
+- Integrated four directional idle poses and four 7 FPS walking loops. The render scale and foot anchor align the character to the existing collision and depth coordinates.
+- Traced footwear edges where the source shadows touched the shoes. Directional idle poses reuse the closest standing frames in the supplied walking rows.
+- Local Chrome checks passed for all four walking loops and idle poses, transparent frame edges, mouse and keyboard movement, camera tracking, all four entrances, and restoration of position and facing. The 25 ordered entrance-route checks passed.
+- Verified front and back depth order at an oak and the Library. Keyboard movement stopped at the Building C steps with the existing collision radius.
+- Mobile touch emulation passed tap-to-move, contextual entrance, return restoration, and landscape resizing. The game loaded from a repository subdirectory without console or asset errors. Physical phones and other browser engines remain untested.

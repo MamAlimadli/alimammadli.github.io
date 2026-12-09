@@ -84,9 +84,9 @@ export const campusMap = {
 export const playerConfig = {
   speed: 218,
   radius: 9,
-  width: 28,
-  height: 42,
-  animationRate: 8,
+  width: 32,
+  height: 56,
+  animationRate: 7,
 };
 
 export const cameraConfig = {

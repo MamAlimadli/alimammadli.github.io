@@ -5,7 +5,7 @@ import { restoreCampusPosition, saveCampusPosition } from './campus-session.js';
 import { createTerrain } from './terrain.js';
 import { createPathfinder } from './pathfinder.js';
 import { Player } from './player.js';
-import { createPlayerSprite, updatePlayerSprite } from './player-art.js';
+import { preloadPlayerSprite, createPlayerSprite, updatePlayerSprite } from './player-art.js';
 
 const controls = {
   arrowleft: [-1, 0], a: [-1, 0],
@@ -27,6 +27,7 @@ export function createCampusScene(Phaser, ui) {
 
     preload() {
       for (const { key, url } of campusImages) this.load.image(key, url);
+      preloadPlayerSprite(this.load);
     }
 
     create() {
