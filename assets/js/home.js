@@ -1,23 +1,29 @@
 import { campusMap } from './game/map.js';
-import { paintCampus, paintPreviewLabels } from './game/campus-art.js';
+import { campusImages, spritesInDepthOrder } from './game/campus-assets.js';
+import { paintCampusGround } from './game/campus-art.js';
 
 const canvas = document.querySelector('#campus-preview');
 canvas.width = campusMap.width;
 canvas.height = campusMap.height;
 const ctx = canvas.getContext('2d');
 
-function drawPreview(background) {
-  if (background) {
-    ctx.drawImage(background, 0, 0, campusMap.width, campusMap.height);
-  } else {
-    paintCampus(ctx, campusMap);
-  }
-  paintPreviewLabels(ctx, campusMap.buildings);
-}
-
-drawPreview();
-if (campusMap.background) {
+const images = new Map();
+const loadImage = ({ key, url }) => new Promise(resolve => {
   const image = new Image();
-  image.onload = () => drawPreview(image);
-  image.src = campusMap.background;
+  image.onload = () => {
+    images.set(key, image);
+    resolve();
+  };
+  image.onerror = resolve;
+  image.src = url;
+});
+
+await Promise.all(campusImages.map(loadImage));
+paintCampusGround(ctx, campusMap, key => images.get(key));
+for (const { texture, x, y, originX, scale } of spritesInDepthOrder(campusMap)) {
+  const image = images.get(texture);
+  if (!image) continue;
+  const width = image.width * scale;
+  const height = image.height * scale;
+  ctx.drawImage(image, x - width * originX, y - height, width, height);
 }

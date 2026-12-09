@@ -2,37 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Walk around ADA University and enter four buildings to explore the portfolio.">
   <title>Campus · Campus Portfolio</title>
-  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/campus.css">
   <script defer src="./assets/vendor/phaser-3.90.0.min.js"></script>
-  <script type="module" src="./assets/js/site.js"></script>
   <script type="module" src="./assets/js/game/main.js"></script>
 </head>
-<body class="campus-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap" data-site-header></header>
-  <main class="wrap campus-main" id="main">
-    <div class="campus-heading">
-      <h1>Explore the campus</h1>
-      <p id="campus-controls">Click or tap a path to walk. You can also use the arrow keys or WASD.</p>
-    </div>
-    <div class="campus-layout">
-      <section class="game-panel" aria-label="Campus game">
-        <div id="campus-game" tabindex="0" role="region" aria-label="Campus play area" aria-describedby="campus-controls"></div>
-        <div class="game-status">
-          <p id="game-status" role="status">Preparing the campus…</p>
-          <a id="enter-building" class="button button-small" hidden>Enter</a>
+<body>
+  <main class="campus" aria-label="ADA University campus game">
+    <div id="campus-game" tabindex="0" role="region" aria-label="Campus play area" aria-describedby="campus-controls"></div>
+    <p class="visually-hidden" id="campus-controls">
+      Click or tap a path to walk. You can also use the arrow keys or WASD. Press E or Enter when you reach a doorway.
+    </p>
+    <nav class="campus-nav" aria-label="Campus navigation">
+      <a class="hud-control home-link" href="./index.html">
+        <span aria-hidden="true" class="home-icon">↖</span> Home
+      </a>
+      <details class="portfolio-menu">
+        <summary class="hud-control">Portfolio <span aria-hidden="true" class="menu-icon"></span></summary>
+        <div class="menu-panel" id="destinations">
+          <div class="menu-legend"><span>Open page</span><span>Walk there</span></div>
         </div>
-      </section>
-      <aside class="campus-directory" aria-labelledby="destination-title">
-        <h2 id="destination-title">Campus buildings</h2>
-        <p>Choose a building to walk to its entrance.</p>
-        <div id="destinations" class="destinations"></div>
-      </aside>
+      </details>
+    </nav>
+    <section id="entrance-panel" class="entrance-panel" aria-label="Building entrance" hidden>
+      <div class="entrance-name" aria-live="polite">
+        <strong id="entrance-name"></strong>
+        <span id="entrance-page"></span>
+      </div>
+      <a id="enter-building" class="enter-control">Enter <kbd>E</kbd></a>
+    </section>
+    <div class="campus-hud">
+      <span class="location-mark" aria-hidden="true"></span>
+      <div>
+        <p class="campus-name">ADA University</p>
+        <p id="game-status" role="status">Preparing the campus…</p>
+      </div>
     </div>
   </main>
-  <footer class="site-footer wrap" data-site-footer></footer>
 </body>
 </html>

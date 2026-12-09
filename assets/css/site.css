@@ -179,7 +179,6 @@ h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); letter-spacing: -.035em; }
   font-weight: 650;
 }
 .button:hover { background: var(--green); }
-.button-small { min-height: 40px; padding: 7px 12px; font-size: .875rem; }
 
 .map-preview {
   overflow: hidden;
@@ -204,7 +203,7 @@ h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); letter-spacing: -.035em; }
 
 .portfolio-directory { padding-block: 0 48px; }
 .directory-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 15px; }
-.directory-card, .destination {
+.directory-card {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -217,7 +216,7 @@ h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); letter-spacing: -.035em; }
   text-decoration: none;
   line-height: 1.25;
 }
-.directory-card:hover, .destination:hover { border-color: #759e8b; background: #f2f7ef; }
+.directory-card:hover { border-color: #759e8b; background: #f2f7ef; }
 .building-code {
   flex: 0 0 39px;
   display: grid;
@@ -229,45 +228,14 @@ h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); letter-spacing: -.035em; }
   font-family: Georgia, serif;
   font-size: 1.2rem;
 }
-.directory-card small, .destination small {
+.directory-card small {
   display: block;
   margin-bottom: 3px;
   color: var(--muted);
   font-size: .875rem;
 }
 
-.campus-main { padding-block: 26px 40px; }
-.campus-heading { margin-bottom: 18px; }
-.campus-heading h1, .section-card h1 { font-size: clamp(2.45rem, 5vw, 4rem); }
-.campus-heading p, .campus-directory p { margin-top: 8px; color: var(--muted); }
-.campus-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: start; }
-.game-panel { min-width: 0; padding: 5px; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; }
-#campus-game {
-  position: relative;
-  height: clamp(410px, 62vh, 670px);
-  overflow: hidden;
-  border-radius: 10px;
-  background: #56754e;
-}
-#campus-game canvas { display: block; touch-action: none; }
-#campus-game:focus-visible { position: relative; z-index: 1; outline-offset: -4px; }
-.game-status {
-  display: flex;
-  min-height: 52px;
-  padding: 6px 9px;
-  gap: 8px 12px;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--muted);
-  font-size: .875rem;
-}
-.campus-directory { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #eff1e7; }
-.campus-directory h2 { font-size: 1.5rem; }
-.campus-directory p { margin-bottom: 13px; font-size: .875rem; }
-.destinations { display: grid; gap: 8px; }
-.destination { width: 100%; min-height: 59px; padding: 8px 10px; text-align: left; color: var(--ink); cursor: pointer; }
-.destination:disabled { cursor: default; opacity: .65; }
+.section-card h1 { font-size: clamp(2.45rem, 5vw, 4rem); }
 .section-main { padding-block: clamp(35px, 8vw, 100px); }
 .section-card {
   border: 1px solid var(--line);
@@ -281,8 +249,6 @@ h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); letter-spacing: -.035em; }
   .wrap { width: min(calc(100% - 36px), var(--wrap)); }
   .site-header { flex-wrap: wrap; justify-content: flex-start; }
   .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .campus-layout { grid-template-columns: minmax(0, 1fr); }
-  .destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 590px) {
@@ -292,8 +258,6 @@ h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); letter-spacing: -.035em; }
   .home-hero { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .hero-copy { gap: 18px; }
   .portrait { width: 64px; height: 64px; border-radius: 13px; }
-  #campus-game { height: clamp(330px, 54vh, 510px); }
-  .directory-card, .destination { gap: 8px; padding-inline: 8px; }
+  .directory-card { gap: 8px; padding-inline: 8px; }
   .building-code { flex-basis: 32px; height: 32px; }
-  .campus-directory { padding: 12px; }
 }

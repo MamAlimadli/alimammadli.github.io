@@ -1,5 +1,7 @@
 import { campusMap, cameraConfig, playerConfig } from './map.js';
-import { paintCampus } from './campus-art.js';
+import { paintCampusGround } from './campus-art.js';
+import { campusImages, spritesInDepthOrder } from './campus-assets.js';
+import { restoreCampusPosition, saveCampusPosition } from './campus-session.js';
 import { createTerrain } from './terrain.js';
 import { createPathfinder } from './pathfinder.js';
 import { Player } from './player.js';
@@ -24,40 +26,60 @@ export function createCampusScene(Phaser, ui) {
     targetBuilding = null;
 
     preload() {
-      if (campusMap.background) this.load.image('campus-photo', campusMap.background);
+      for (const { key, url } of campusImages) this.load.image(key, url);
     }
 
     create() {
-      if (this.textures.exists('campus-photo')) {
-        this.add.image(0, 0, 'campus-photo').setOrigin(0).setDisplaySize(campusMap.width, campusMap.height);
-      } else {
-        const texture = this.textures.createCanvas('campus-environment', campusMap.width, campusMap.height);
-        paintCampus(texture.getContext(), campusMap);
-        texture.refresh();
-        this.add.image(0, 0, 'campus-environment').setOrigin(0);
-      }
-
+      this.createEnvironment();
       const terrain = createTerrain(campusMap, playerConfig.radius);
       this.findPath = createPathfinder(campusMap, terrain);
-      this.player = new Player(campusMap.spawn, playerConfig, terrain);
-      this.routeVisual = this.add.graphics().setDepth(1);
+      const restored = restoreCampusPosition(terrain);
+      this.player = new Player(restored ?? campusMap.spawn, playerConfig, terrain);
+      if (['down', 'up', 'left', 'right'].includes(restored?.direction)) this.player.direction = restored.direction;
+
+      this.routeVisual = this.add.graphics().setDepth(-2);
       this.createMarkers();
-      this.shadow = this.add.ellipse(this.player.x, this.player.y, 25, 10, 0x213c33, 0.45).setDepth(4);
-      this.sprite = createPlayerSprite(this, playerConfig).setPosition(this.player.x, this.player.y);
+      this.shadow = this.add.ellipse(this.player.x, this.player.y, 23, 9, 0x203a2a, 0.45);
+      this.sprite = createPlayerSprite(this, playerConfig);
+      this.syncPlayerView();
       this.configureCamera();
       this.configureControls();
 
-      ui.ready(building => this.walkTo(building.entrance, building));
-      ui.status('Main entrance');
+      const checkpoint = () => saveCampusPosition(this.player);
+      window.addEventListener('pagehide', checkpoint);
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => window.removeEventListener('pagehide', checkpoint));
+      ui.ready(building => this.walkTo(building.entrance, building), checkpoint);
+      ui.status(restored ? 'Back on campus' : 'Click or tap a path to walk');
+    }
+
+    createEnvironment() {
+      const ground = this.textures.createCanvas('campus-ground', campusMap.width, campusMap.height);
+      const imageFor = key => this.textures.exists(key) ? this.textures.get(key).getSourceImage() : null;
+      paintCampusGround(ground.getContext(), campusMap, imageFor);
+      ground.refresh();
+      this.add.image(0, 0, 'campus-ground').setOrigin(0).setDepth(-3);
+      for (const { texture, x, y, originX, scale } of spritesInDepthOrder(campusMap)) {
+        if (!imageFor(texture)) continue;
+        this.add.image(x, y, texture).setOrigin(originX, 1).setScale(scale).setDepth(y);
+      }
+    }
+
+    syncPlayerView() {
+      this.shadow.setPosition(this.player.x, this.player.y);
+      updatePlayerSprite(this.sprite, this.player);
+      if (this.sprite.depth !== this.player.y + 0.2) {
+        this.shadow.setDepth(this.player.y + 0.1);
+        this.sprite.setDepth(this.player.y + 0.2);
+      }
     }
 
     configureCamera() {
       const camera = this.cameras.main;
       camera.setBounds(0, 0, campusMap.width, campusMap.height);
       const fit = ({ width, height }) => {
-        // Leave some campus beyond the camera at both narrow and wide sizes.
-        const zoom = Phaser.Math.Clamp(Math.max(width / 1110, height / 740), cameraConfig.minZoom, cameraConfig.maxZoom);
-        camera.setZoom(zoom);
+        const zoom = Phaser.Math.Clamp(Math.max(width / 1170, height / 930), cameraConfig.minZoom, cameraConfig.maxZoom);
+        const cover = Math.max(width / campusMap.width, height / campusMap.height);
+        camera.setZoom(Math.max(zoom, cover));
         camera.centerOn(this.player.x, this.player.y);
       };
       fit(this.scale.gameSize);
@@ -67,30 +89,21 @@ export function createCampusScene(Phaser, ui) {
     }
 
     createMarkers() {
-      this.markers = campusMap.buildings.map(building => {
-        const { x, y } = building.entrance;
-        this.add.circle(x, y, 11, 0x204c3d).setStrokeStyle(2, 0xffeccc).setDepth(2);
-        this.add.circle(x, y, 3, 0xf9e9ba).setDepth(2);
-        const label = this.add.text(x, y - 19, building.name, {
-          color: '#fff9e8',
-          backgroundColor: '#1a4439',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '16px',
-          fontStyle: 'bold',
-          padding: { x: 9, y: 5 },
-        }).setOrigin(0.5, 1).setDepth(3);
-
-        return { building, label };
-      });
+      for (const { entrance: { x, y } } of campusMap.buildings) {
+        this.add.ellipse(x, y, 24, 12, 0x394b37, 0.75).setStrokeStyle(2, 0xffebae).setDepth(-1);
+        this.add.rectangle(x, y, 4, 4, 0xffebae).setAngle(45).setDepth(-1);
+      }
     }
 
     configureControls() {
       const { gameArea } = ui;
       const keyDown = event => {
         const key = event.key.toLowerCase();
-        if (key === 'enter' && !event.repeat && this.activeBuilding) {
+        if (event.target !== gameArea && event.target !== document.body) return;
+        if ((key === 'e' || key === 'enter') && this.activeBuilding) {
           event.preventDefault();
-          ui.enter();
+          if (!event.repeat) ui.enter();
+          return;
         }
         if (!Object.hasOwn(controls, key)) return;
         event.preventDefault();
@@ -99,8 +112,8 @@ export function createCampusScene(Phaser, ui) {
       const keyUp = event => this.keys.delete(event.key.toLowerCase());
       const clearKeys = () => this.keys.clear();
 
-      gameArea.addEventListener('keydown', keyDown);
-      gameArea.addEventListener('keyup', keyUp);
+      document.addEventListener('keydown', keyDown);
+      document.addEventListener('keyup', keyUp);
       gameArea.addEventListener('blur', clearKeys);
       window.addEventListener('blur', clearKeys);
 
@@ -108,15 +121,16 @@ export function createCampusScene(Phaser, ui) {
         if (pointer.rightButtonDown() || pointer.middleButtonDown()) return;
         gameArea.focus({ preventScroll: true });
         const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
-        const marker = this.markers.find(({ building, label }) =>
-          label.getBounds().contains(point.x, point.y) || distance(building.entrance, point) <= 13
+        const building = campusMap.buildings.find(({ door, entrance }) =>
+          distance(entrance, point) <= 15 ||
+          (Math.abs(door.x - point.x) <= 30 && point.y >= door.y - 24 && point.y <= entrance.y)
         );
-        this.walkTo(marker ? marker.building.entrance : point, marker?.building);
+        this.walkTo(building ? building.entrance : point, building);
       });
 
       this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-        gameArea.removeEventListener('keydown', keyDown);
-        gameArea.removeEventListener('keyup', keyUp);
+        document.removeEventListener('keydown', keyDown);
+        document.removeEventListener('keyup', keyUp);
         gameArea.removeEventListener('blur', clearKeys);
         window.removeEventListener('blur', clearKeys);
       });
@@ -134,7 +148,7 @@ export function createCampusScene(Phaser, ui) {
       this.targetBuilding = building ?? null;
       this.activeBuilding = null;
       ui.showEntrance(null);
-      ui.status(building ? `Walking to ${building.name}` : 'Walking to your destination');
+      ui.status(building ? 'Walking to the entrance' : 'Walking to your destination');
     }
 
     drawRoute() {
@@ -174,6 +188,7 @@ export function createCampusScene(Phaser, ui) {
         const interrupted = inputX || inputY;
         this.target = null;
         this.targetBuilding = null;
+        this.routeVisual.clear();
         ui.status(interrupted ? 'Exploring the campus' : 'Destination reached');
       }
 
@@ -183,12 +198,11 @@ export function createCampusScene(Phaser, ui) {
       if (nearby !== this.activeBuilding) {
         this.activeBuilding = nearby;
         ui.showEntrance(nearby);
-        if (!this.target) ui.status(nearby ? `${nearby.name} entrance` : 'Exploring the campus');
+        if (!this.target) ui.status(nearby ? 'At an entrance' : 'Exploring the campus');
       }
 
-      this.shadow.setPosition(this.player.x, this.player.y);
-      updatePlayerSprite(this.sprite, this.player);
-      this.drawRoute();
+      this.syncPlayerView();
+      if (this.target) this.drawRoute();
     }
   };
 }
