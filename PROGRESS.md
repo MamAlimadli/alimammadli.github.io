@@ -66,3 +66,8 @@
 - Restored the Hour of Code team photo and the four approved faces in the certificate presentation photo. The presentation and group photos use localized redactions for pupils and certificate text. Verified the lossless outdoor photo against the original and reviewed the redactions at full size. [Photo copies and permissions](assets/images/phase-6.md)
 - Restored the supplied tennis photo, cinema photo, Real Madrid crest, and uncropped black-car photo. The featured car card shows the approved registration plates. The Project 1 team photo still requires permission specific to that photo.
 - Chrome verification passed at 1440, 820, 390, and 320 px, including contact navigation, image loading, keyboard and touch lightbox controls, and the BUG Arena smoke test. The runs reported no broken assets or browser console errors. The campus regression passed its 25 routes, four entrances, camera, and position restoration. Audio checks confirmed 3% wind and the 8% fountain cap with the 153-world-pixel radius.
+
+### Hour of Code photograph correction
+
+- Restored the classroom and certificate presentation photos from the originals after Ali confirmed publication permission for every pupil shown. The lossless 1600 × 1200 WebP copies preserve the original pixels outside the areas that obscure personal certificate information. [Photo copies and permissions](assets/images/phase-6.md)
+- Verified in Chrome at 1440, 390, and 320 px that all three Hour of Code photographs open from the gallery into the lightbox with the same source files and original proportions. Keyboard navigation, touch controls, and focus return passed. Chrome reported no image loading or console errors.
