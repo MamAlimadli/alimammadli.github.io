@@ -104,6 +104,6 @@ The fountain and pool have small pixel-art water effects. The flag, selected can
 
 ## SITE 1101 submission
 
-1. Submit the working public website URL shown in GitHub Pages settings.
-2. Submit the public repository URL. [Portfolio repository](https://github.com/MamAlimadli/alimammadli.github.io)
+1. Submit the public GitHub Pages URL. [Live portfolio](https://mamalimadli.github.io/)
+2. Submit the public repository URL. [Portfolio repository](https://github.com/MamAlimadli/mamalimadli.github.io)
 3. Submit a separate Markdown export containing the original AI conversation from the entire development process, including requests and responses. Keep the export outside the public repository.

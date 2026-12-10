@@ -10,4 +10,4 @@ export const contact = {
   email: { label: 'mammadliali457@gmail.com', href: 'mailto:mammadliali457@gmail.com' },
 };
 
-export const repositoryUrl = 'https://github.com/MamAlimadli/alimammadli.github.io';
+export const repositoryUrl = 'https://github.com/MamAlimadli/mamalimadli.github.io';
