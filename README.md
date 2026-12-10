@@ -1,6 +1,7 @@
 # ADA University Interactive Portfolio
 
-Ali Mammadli’s personal website for the SITE 1101 Principles of Information Systems Individual Project at ADA University. It combines a photo-led homepage, biography, three academic projects, contact links, and personal interests with a playable campus. Visitors can walk to the four buildings or open the pages directly.
+This is my Project 4 of SITE 1101 Course, here I created a 2D interactive gamified portfolio website. In this game I gave info about my previous projects, introducing them as buildings of ADA Campus. There are 4 buildings - A, L, B, and C in each of them information about myself such as Projects, About me, Personal info, and contact. I used HTML5, CSS3, and JavaScript, VS code, OpenAI Codex, and Git. I created NPCs on my map, one of them is our teacher Ismail Shahaliyev. In addition, I added environmental sounds, such as birds singing,footsteps, and water audio of fountain.\
+Progress - Firstly I created my GitHub repository and set up the project in VS Code. Then, I made homepage for portfolio website. After that, designed site with HTML and CSS and added navigation menu to connect different pages. Then, created About me, Projects, Contact and Personal interest, and Contact information. I designed a pixel-art version of the ADA University campus and developed 2D campus game using JavaScript. I connected the campus buildings to different portfolio pages : Library, Building A, B, and C. I added a Start Button to enter campus. I used Git and Github to record my progress. At the end, I uptade the README.file.
 
 | Campus building | Portfolio page |
 | --- | --- |
