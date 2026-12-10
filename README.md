@@ -50,7 +50,7 @@ README.md, PROGRESS.md, .gitignore
 
 ## GitHub Pages
 
-For branch-based hosting, use **Settings → Pages** and select **Deploy from a branch**. Choose the publishing branch and **/(root)**, where `index.html` lives. Relative page links, styles, imports, and asset URLs support both site-root and repository-subdirectory hosting. Keep private originals and assignment exports outside the public repository. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+For branch-based hosting, use **Settings → Pages**, select **Deploy from a branch**, and choose `main` and **/(root)**, where `index.html` lives. Once publishing succeeds, use the URL shown in Pages settings and check it in a signed-out browser. The site uses relative paths and also works under a repository subdirectory. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Play
 
@@ -68,7 +68,7 @@ The fountain and pool have small pixel-art water effects. The flag, selected can
 
 ## Customize
 
-- Set the display name, initials, contact links, and repository URL in `assets/js/ui/site-config.js`. GitHub, Instagram, and email links use `{ label, href }`. Update the corresponding fallback links in `contact.html` for visitors browsing without JavaScript. The HTML also holds the personal writeups and photo paths.
+- Set the display name, initials, contact links, and repository URL in `assets/js/ui/site-config.js`. GitHub, LinkedIn, Instagram, and email links use `{ label, href }`. Update the corresponding fallback links in `contact.html` for visitors browsing without JavaScript. The HTML also holds the personal writeups and photo paths.
 - Set the campus dimensions, spawn, walkable areas, building anchors, door coordinates, and entrance radii in `assets/js/campus/world/map.js`. Coordinates are world pixels measured from the top-left. Rectangles use top-left `x/y` and `width/height`, ellipses use center `x/y` and `rx/ry`, and polygon obstacles use ordered `[x, y]` points around the ground footprint.
 - Place trees and other props in `assets/js/campus/world/campus-layout.js`. Keep visual scale and collision-base dimensions independent. The asset paths, source crops, dimensions, and anchors are documented in [the campus artwork guide](assets/images/campus/README.md).
 - `campus-art.js` draws the base terrain, pavement, landscaping beds, road, and shadows into one cached Phaser texture. Buildings and props are separate images. Their ground anchors set depth so the character can pass behind or in front of the artwork. The Home preview uses a browser capture of the running game at `assets/images/campus/preview.webp`.
@@ -96,8 +96,14 @@ The fountain and pool have small pixel-art water effects. The flag, selected can
 
 [Phase 6 verification results](PROGRESS.md#personal-portfolio-and-project-labs--phase-6) cover the portfolio pages, labs, and campus regression checks.
 
-## Asset credits and assignment submission
+## Asset credits
 
 - The homepage uses the ADA University Library photograph under CC BY 3.0. The repository includes the OFL licenses for Inter and Playfair Display. [Library photograph](https://commons.wikimedia.org/wiki/File:ADA_University_Library_building.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [Photo credits and permissions](assets/images/phase-6.md)
 - The campus source artwork is kept in `_references/`. The playable site loads the optimized assets under `assets/images/`. [Campus artwork guide](assets/images/campus/README.md)
-- The assignment’s complete AI conversation is a separate submission item. Export the original conversation as Markdown and submit it privately. The Project 1 team photo still requires its own approval, and project video URLs have yet to be supplied.
+- The Project 1 team photo still requires its own approval.
+
+## SITE 1101 submission
+
+1. Submit the working public website URL shown in GitHub Pages settings.
+2. Submit the public repository URL. [Portfolio repository](https://github.com/MamAlimadli/alimammadli.github.io)
+3. Submit a separate Markdown export containing the original AI conversation from the entire development process, including requests and responses. Keep the export outside the public repository.
