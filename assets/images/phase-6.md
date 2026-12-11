@@ -1,10 +1,10 @@
 # Phase 6 images
 
-All 18 supplied originals were found in Downloads and left there. The 17 files below are the site’s WebP copies. The copies omit source image metadata.
+The supplied originals were left in Downloads. The table lists the current WebP copies, including the replacement Home portrait. The copies omit source image metadata.
 
 | Supplied filename | Site copy | Preparation |
 | --- | --- | --- |
-| `profile.jpg` | `profile/profile.webp` | Local background removal and a portrait crop |
+| `new-profile.jpg` | `profile/home-portrait.webp` | Transparent portrait crop with original subject pixels preserved |
 | `project1-circuit.jpg` | `projects/project-1/circuit.webp` | Size and WebP conversion |
 | `project1-design.jpg` | `projects/project-1/design.webp` | Size and WebP conversion |
 | `project2-team.jpg` | `projects/project-2/team.webp` | Lossless copy at source dimensions with all four approved faces visible |
