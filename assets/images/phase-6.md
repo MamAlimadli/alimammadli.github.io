@@ -4,7 +4,7 @@ The supplied originals were left in Downloads. The table lists the current WebP 
 
 | Supplied filename | Site copy | Preparation |
 | --- | --- | --- |
-| `new-profile.jpg` | `profile/home-portrait.webp` | Transparent portrait crop with original subject pixels preserved |
+| `new-profile-2.jpg` | `profile/home-portrait.webp` | Transparent portrait crop with original subject pixels preserved |
 | `project1-circuit.jpg` | `projects/project-1/circuit.webp` | Size and WebP conversion |
 | `project1-design.jpg` | `projects/project-1/design.webp` | Size and WebP conversion |
 | `project2-team.jpg` | `projects/project-2/team.webp` | Lossless copy at source dimensions with all four approved faces visible |

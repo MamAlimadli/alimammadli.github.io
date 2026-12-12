@@ -213,9 +213,9 @@ body.home-page {
 .home-page .home-portrait img {
   position: absolute;
   inset-block-end: 0;
-  inset-inline-start: 43%;
+  inset-inline-start: 45%;
   width: auto;
-  height: min(92%, 50vw);
+  height: min(94%, 51vw);
   max-width: 114%;
   object-fit: contain;
   object-position: center bottom;
